@@ -1,0 +1,62 @@
+{
+  "test_code": "GEP02",
+  "test_name": "Farm plot has a very uncommon shape",
+  "test_group": "Data Quality",
+  "geospatial_input": "Polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Farm size risk",
+  "threshold_specificity": "universal",
+  "domain": "geospatial",
+  "short_description": "GEP02 checks farm polygons for unusual shapes that are unlikely to reflect the true outline of a real farm.",
+  "technical_details": "For each farm polygon a roundness factor is calculated using the Polsby-Popper test. The formula is as follows: (A / P^2) * 4 * pi. This yields a metric for which the following statistics are known: circle = 1.0, square = 0.785, 1x2 rectangle = 0.698, equilateral triangle = 0.605. It is the expectation that most polygons fall in the region of 0.6 roundness.",
+  "background": "There is a reasonable expectation for parcels to have a somewhat round-ish shape. Datasets often contain parcels that are unusually elongated, triangular, or frizzled. Using this metric is a relatively reliable way to detect these irregular polygons and indicate general quality of the dataset.",
+  "exceptions": "NA is returned for geopoints. The test is skipped for datasets with only geopoints.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "Roundness factor > 0.15",
+        "description": "Roundness factor in this range is reasonable and does not indicate mapping errors."
+      },
+      "medium_score": {
+        "value": "Roundness factor 0.1-0.15",
+        "description": "A roundness factor in this range is somewhat unlikely."
+      },
+      "high_score": {
+        "value": "Roundness factor 0.05-0.1",
+        "description": "This roundness factor is highly implausible for farm shapes."
+      },
+      "critical_score": {
+        "value": "Roundness factor < 0.05",
+        "description": "This shape constitutes a critical risk since extremely oddly shaped farms are highly implausible. It is more likely to be a mapping error."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GEP02.png",
+    "correction": [
+      {
+        "title": "Farm Verification and Remapping",
+        "action": "Verify the shape of farm plots flagged for uncommon shapes.",
+        "owner": "Field Team",
+        "steps": [
+          "Mapping agents are notified to verify the farm plot shape through a field visit.",
+          "If the irregular shape is correct, mapping agents should document the condition and provide comments.",
+          "If the shape is incorrect, remap the farm plot to reflect the true boundaries."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Policy for Uncommon Shapes",
+        "action": "Ensure mapping agents are trained to recognize and document uncommon shapes during data collection.",
+        "owner": "Field Team",
+        "steps": [
+          "Mapping agents should be trained to identify irregular shapes and flag them when necessary.",
+          "Data collection policies should instruct mapping agents to add comments when they encounter polygons with an uncommon shape, ensuring the back office understands the condition in the field.",
+          "Agents should wait 10-20 seconds before recording each point to ensure accuracy."
+        ]
+      }
+    ]
+  }
+}

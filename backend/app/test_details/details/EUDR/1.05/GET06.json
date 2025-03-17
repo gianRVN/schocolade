@@ -1,0 +1,89 @@
+{
+  "test_code": "GET06",
+  "test_name": "Farm plot coordinates are imprecise",
+  "test_group": "Data Quality",
+  "geospatial_input": "Polygon",
+  "attribute_input": null,
+  "test_version": "1.01",
+  "risk_classification": "Farm location risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "GET06 tests whether geopoint coordinates contain a high level of accuracy.",
+  "technical_details": "For all coordinates of a polygon or geopoint, the decimal digits are counted. If any (latitude or longitude) value of any geocoordinate contains less than six decimal digits (i.e., digits after the separator), this test generates a risk score.",
+  "background": "Six decimal points of precision provides location accuracy of 11 cm, a well-adopted industry standard, which in the case of EUDR is required [source](https://capacity4dev.europa.eu/library/faqs-eu-deforestation-free-regulation-eudr_en). This test ensures that risks associated with specific locations are highly accurate and adherent to best practices.",
+  "exceptions": "",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "all geo-coordinates have ≥6 decimal digits",
+        "description": "This ensures at least 11 cm of location accuracy."
+      },
+      "medium_score": {
+        "value": "≥1 geo-coordinates have <6 decimal digits",
+        "description": "Geospatial measurements do not meet best practices of accuracy."
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "critical_score": {
+        "value": "[not used]",
+        "description": ""
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GET06.png",
+    "correction": [
+      {
+        "title": "Remapping Farm Plots",
+        "action": "Remap farm plots that were initially mapped without sufficient decimals using better mapping devices.",
+        "owner": "Field Team",
+        "steps": [
+          "Identify farms with imprecise coordinates.",
+          "Send mapping agents to re-collect accurate geocoordinates using appropriate devices.",
+          "If only one or two of the coordinate points is imprecise, mapping agents can focus on remapping the imprecise point to save time and keep the accurate coordinate points (e.g., used as snapped points or correction at the back office)."
+        ]
+      },
+      {
+        "title": "Data Management",
+        "action": "Review data processing activities and software to identify whether geocoordinates are being truncated.",
+        "owner": "Back Office",
+        "steps": [
+          "Review data to see if software (like Excel) is cutting off decimal places.",
+          "If coordinates are truncated, find and restore the original data with full precision."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Use of More Precise Mapping Devices",
+        "action": "Ensure the mapping devices used in the field capture coordinates with at least six decimal digits of precision.",
+        "owner": "Field Team",
+        "steps": [
+          "Confirm that mapping agents are using mapping devices that support six decimal digits for both latitude and longitude.",
+          "Verify the mapping device settings before collecting or re-collecting geocoordinates.",
+          "Wait for 20 seconds when recording the coordinate to ensure better accuracy for each coordinate point."
+        ]
+      },
+      {
+        "title": "Pre-Mapping Check",
+        "action": "",
+        "owner": "Field Team",
+        "steps": [
+          "Ensure mapping agents use GPS devices that meet the condition of the area, for instance the needs for stable internet connection, the use of tall GPS poles for dense canopy, etc."
+        ]
+      },
+      {
+        "title": "Data Collection Policies",
+        "action": "Implement policies for reviewing data collection activities to prevent geocoordinate truncation or alteration during data processing.",
+        "owner": "Back Office",
+        "steps": [
+          "Check original geocoordinates for any truncation or alterations before submission.",
+          "If the original geocoordinates meet the six-decimal requirement, use them to update the dataset."
+        ]
+      }
+    ]
+  }
+}

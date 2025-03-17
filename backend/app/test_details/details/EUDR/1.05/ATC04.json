@@ -1,0 +1,37 @@
+{
+  "test_code": "ATC04",
+  "test_name": "Farm plot ID is duplicated",
+  "test_group": "Data Quality",
+  "geospatial_input": null,
+  "attribute_input": [
+    "Farm plot ID"
+  ],
+  "test_version": "1.00",
+  "risk_classification": "General data quality risk",
+  "threshold_specificity": "universal",
+  "domain": "attribute",
+  "short_description": "This test identifies whether all farm plot IDs are unique.",
+  "technical_details": "All farm plot IDs are checked for uniqueness. If any duplication is detected, all records with duplicated farm plot IDs receive a critical risk.",
+  "background": "Farm plot IDs should be unique so that any farm plot can be correctly identified within a dataset. A duplication can occur due to an error (when a farm plot ID was erroneously attributed to multiple farm plots), or due to chance (when merging multiple datasets and two farm plots have the same ID).",
+  "exceptions": "NA is returned for farm plots with a missing farm plot ID.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "No duplication",
+        "description": "All farm plot IDs are unique which is what is expected."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "critical_score": {
+        "value": "≥ 1 duplication",
+        "description": "Any duplication can lead to problems with identification of the correct farm plot."
+      }
+    }
+  }
+}

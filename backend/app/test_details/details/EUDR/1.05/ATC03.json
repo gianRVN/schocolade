@@ -1,0 +1,78 @@
+{
+  "test_code": "ATC03",
+  "test_name": "Inconsistent farmer names for same farmer ID",
+  "test_group": "Data Quality",
+  "geospatial_input": null,
+  "attribute_input": [
+    "Farmer ID",
+    "Farmer Name"
+  ],
+  "test_version": "1.01",
+  "risk_classification": "Farmer authentication risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "attribute",
+  "short_description": "This test identifies whether a farmer ID is associated with the same farmer name throughout the dataset. Additionally, the test evaluates whether the spelling is consistent.",
+  "technical_details": "The data are first checked for duplication farmer IDs under different farmer names, followed by name similarity check to calculate the matched percentage of those names.",
+  "background": "Each farmer ID is considered to have a consistently spelled name for all farms that it belongs to. Discrepancies in the spelling of names under the same farmer IDs could be indicative of mistakes or misspelt names and need to be corrected.",
+  "exceptions": "NA is returned for farm plots with either missing farmer ID, or farmer name. NA is returned for farm plots whose farmer ID occurs only once throughout the dataset.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "Similarity level >65%",
+        "description": "Consistent farmer names are ideal and are a sign of good data quality."
+      },
+      "medium_score": {
+        "value": "Similarity level ≤65%",
+        "description": "Names are not similar enough to ensure farmer authentication."
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "critical_score": {
+        "value": "[not used]",
+        "description": ""
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/ATC03.png",
+    "correction": [
+      {
+        "title": "Review and Fix Inconsistent Names",
+        "action": "Check for and correct name inconsistencies across the database.",
+        "owner": "Back Office",
+        "steps": [
+          "Identify all farmer names associated with the same ID.",
+          "Send a query to the cooperative or field officer for confirmation of the correct name.",
+          "Update all records with the confirmed name to ensure consistency."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "National ID Card Usage",
+        "action": "Register farmer names using official documentation.",
+        "owner": "Field Team",
+        "steps": [
+          "Verify the farmer's name against a national ID card during registration.",
+          "Record the name exactly as it appears on the ID.",
+          "Do not use a different farmer's ID card to map another farmer’s plot.",
+          "Where another farmer acts as a representative, it must be clearly stated. The representative's ID card details should not be recorded as if it is the original farmer's details",
+          "Conduct periodic reviews to ensure compliance."
+        ]
+      },
+      {
+        "title": "Sync Feature for Names and IDs",
+        "action": "Use software to sync names and farmer IDs.",
+        "owner": "Back Office",
+        "steps": [
+          "Implement software to detect mismatches.",
+          "Flag and review discrepancies.",
+          "Correct records based on the findings."
+        ]
+      }
+    ]
+  }
+}

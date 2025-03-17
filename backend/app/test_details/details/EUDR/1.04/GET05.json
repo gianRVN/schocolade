@@ -1,0 +1,94 @@
+{
+  "test_code": "GET05",
+  "test_name": "Farm boundary has spikes",
+  "test_group": "Data Quality",
+  "geospatial_input": "Polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Farm size risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "GET05 tests whether a farm polygon contains so-called spikes.",
+  "technical_details": "This test detects and counts the number of spikes per polygon within a dataset. Currently, it involves grouping all vertices of a polygon into groups of three, and calculating their angle. If the angle is smaller than a certain threshold it is considered a spike and counted as such. In the future, more advanced spike detection will be applied, using a combination of angles and edge length. Spikes are currently defined as having an angle <3.5 degrees, and a distance between points of ≥20m.",
+  "background": "Spikes occur when a GNSS measurement is highly inaccurate which is usually caused by a jump in the signal. This jump can cause inaccuracies ranging from a couple of metres to multiple kilometres.",
+  "exceptions": "NA is returned for farm plots represented by geopoints and for farm plots with missing geometry. The test is skipped for datasets with only geopoints. Some invalid geometries return an NA if spikes cannot be calculated.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "0 spikes",
+        "description": "This is optimal."
+      },
+      "medium_score": {
+        "value": "1 spike",
+        "description": "One spike indicates sub-optimal data quality but is acceptable."
+      },
+      "high_score": {
+        "value": "2 spikes",
+        "description": "Two spikes in one polygon are uncommon in high quality datasets."
+      },
+      "critical_score": {
+        "value": "≥3 spikes",
+        "description": "Three or more spikes per polygon are indicative of very poor data quality and mapping practice."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GET05.png",
+    "correction": [
+      {
+        "title": "Dataset Review for Spikes",
+        "action": "Review farm plot datasets for polygons that contain spikes.",
+        "owner": "Back Office",
+        "steps": [
+          "Notify mapping agents of flagged polygons and request verification or correction.",
+          "Ensure corrected data meets the criteria for accurate, spike-free boundaries."
+        ]
+      },
+      {
+        "title": "Geometry Editing",
+        "action": "Use specialized geometry editing tools to remove spikes from farm plot boundaries.",
+        "owner": "Back Office",
+        "steps": [
+          "Send a query to the mapping agent to verify the accuracy of the farm plot boundary.",
+          "Use software tools like SpikeRemover from GIS or Python libraries to remove spikes.",
+          "Remap the boundary, ensuring that no sharp angles or long distances between points remain."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Software Feature to Detect and Prevent Spikes",
+        "action": "Use mapping software with built-in spike detection to prevent spikes from being recorded during mapping.",
+        "owner": "Field Team",
+        "steps": [
+          "The software should alert the agent when a spike is detected during data collection, prompting them to correct it immediately."
+        ]
+      },
+      {
+        "title": "Software Feature to Indicate Signal Quality",
+        "action": "Implement a software feature that alerts agents when the GPS signal is unstable.",
+        "owner": "Field Team",
+        "steps": [
+          "The software should instruct the agent to wait until the GPS signal stabilizes before recording a point to prevent spikes."
+        ]
+      },
+      {
+        "title": "Use Specialized Mapping Hardware",
+        "action": "Encourage the use of external mapping devices, as they often provide more accurate geospatial data than smartphones or tablets.",
+        "owner": "Field Team",
+        "steps": [
+          "Equip agents with external mapping devices when precision is essential to avoid spikes caused by unstable signals."
+        ]
+      },
+      {
+        "title": "Training on GNSS Systems",
+        "action": "Train mapping agents on how global navigation satellite systems (GNSS) work to ensure accurate data collection.",
+        "owner": "Field Team",
+        "steps": [
+          "Include a module in training programs that explains how GNSS affects mapping and how to avoid common errors, such as spikes."
+        ]
+      }
+    ]
+  }
+}

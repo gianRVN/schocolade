@@ -1,0 +1,42 @@
+{
+  "test_code": "ATT02",
+  "test_name": "Farmer plot mapping date is far in the past",
+  "test_group": "Data Quality",
+  "geospatial_input": null,
+  "attribute_input": [
+    "Mapping date"
+  ],
+  "test_version": "1.00",
+  "risk_classification": "General data quality risk",
+  "threshold_specificity": "universal",
+  "domain": "attribute",
+  "short_description": "This test evaluates whether the data is outdated and should be updated.",
+  "technical_details": "This test checks the mapping date and calculates the age of each data record in months. This age is then compared to the thresholds (below).",
+  "background": "Farm plot data should be regularly reviewed and updated to reflect changes on the ground. Since farm plots can grow or shrink in size, be merged or split, change owner or shape throughout the years, we recommend to map farms at least once every five years.",
+  "exceptions": "NA is returned for farm plots with a missing (or invalid) mapping date. This test is skipped for datasets without any mapping dates.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "<36 months",
+        "description": "Farm records younger than 3 years can be considered up to date."
+      },
+      "medium_score": {
+        "value": "≥36 months and <48 months",
+        "description": "Farm plots between 3 and 4 years are still acceptable."
+      },
+      "high_score": {
+        "value": "≥48 months and ≤60 months",
+        "description": "Farm plots between 4 and 5 years should be interpreted with care as they might already be outdated."
+      },
+      "critical_score": {
+        "value": ">60 months",
+        "description": "Farm plots older than 5 years should be remapped as their veracity cannot be assumed."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/ATT02.png",
+    "correction": [],
+    "prevention": []
+  }
+}

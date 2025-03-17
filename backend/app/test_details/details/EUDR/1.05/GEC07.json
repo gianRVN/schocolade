@@ -1,0 +1,71 @@
+{
+  "test_code": "GEC07",
+  "test_name": "Farm plot is duplicated with same farmer IDs",
+  "test_group": "Data Quality",
+  "geospatial_input": "Geopoint or Polygon",
+  "attribute_input": [
+    "Farmer ID"
+  ],
+  "test_version": "1.00",
+  "risk_classification": "Farm location risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "GEC07 tests whether the dataset contains a duplicate of a farm record with the same farmer ID.",
+  "technical_details": "Farms are first checked for geometric duplication followed by a check to see if farmer IDs are the same. Duplicate farms with the same farmer generally consist of two farm records but may be more. In either case, if a farm is marked as duplicate with the same farmer, all farms are given a risk score of critical.",
+  "background": "A duplication with the same farmer IDs can occur due to poor data management. Duplications should be avoided and resolved.",
+  "exceptions": "NA is returned for farm plots without a geometry, and for farm plots with a missing farmer ID. This test is skipped for datasets without a farmer ID present.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "No duplication",
+        "description": "No duplication is acceptable for good data quality."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "critical_score": {
+        "value": "≥1 duplication & same farmer ID",
+        "description": "Duplication that renders the farm plot quality unreliable and unusable."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GEC07.png",
+    "correction": [
+      {
+        "title": "Database Validation for Duplicates",
+        "action": "Use database validation rules to detect and resolve duplicate farm plots.",
+        "owner": "Back Office",
+        "steps": [
+          "Trigger a process to determine the correct geometry and automatically set the duplicate farmer ID to inactive or discarded.",
+          "For overlapping farms within the same cooperative, query the status of each farmer. If one is inactive, mark the farm plot of the inactive farmer as inactive.",
+          "If both farmers are still active, verify the situation through a phone call. Often, duplication occurs when two family members have registered the same farm plot under different names."
+        ]
+      },
+      {
+        "title": "Manual Review of Duplications Across Communities",
+        "action": "Investigate and resolve duplications involving the same farmer across different communities.",
+        "owner": "Field Team",
+        "steps": [
+          "Approach the farmer to clarify which community or district they belong to.",
+          "Once the farmer confirms, remove the outdated or incorrect polygon and set it to inactive.",
+          "If verification cannot be achieved via phone call, conduct a field visit to confirm the farm's details. Involve neighbors if necessary to verify boundaries and resolve ownership issues."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "GPS Accuracy and Mapping Practices",
+        "action": "Implement process for early detection of farm duplications.",
+        "owner": "Back Office",
+        "steps": []
+      }
+    ]
+  }
+}

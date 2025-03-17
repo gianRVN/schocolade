@@ -1,0 +1,40 @@
+{
+  "test_code": "LGL03",
+  "test_name": "Farm plot overlaps with an indigenous people or local communities territory",
+  "test_group": "Compliance",
+  "geospatial_input": "Geopoint or polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Compliance risk",
+  "reference_data": "See Appendix",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "This compliance test checks whether any of the farm plots are overlapping with areas classified as indigenous people or local communities (IPLC) territories. In case of any overlap, the farm plot receives a medium risk.",
+  "technical_details": "Overlaps between farm plots and IPLC areas are calculated. In case of any overlap, a medium risk is returned. For reference data, a combination of sources is used, including data from LandMark (2024). LandMark: The Global Platform of Indigenous and Community Lands. Available at: http://www.landmarkmap.org",
+  "background": "Local regulations should be followed during production according to EUDR. Farm plots located in IPLC are not necessarily non-compliant but might need additional checks in order to assure their legality.",
+  "exceptions": "NA is returned for farm plots located outside the country borders.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "No overlap",
+        "description": "No overlap with indigenous peoples' or local communities' territory is tolerated.."
+      },
+      "medium_score": {
+        "value": "Any overlap",
+        "description": "Any overlap with (or geopoints located inside) an area is classified as medium risk."
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "critical_score": {
+        "value": "[not used]",
+        "description": ""
+      }
+    }
+  },
+  "resolution": {
+    "correction": [],
+    "prevention": []
+  }
+}

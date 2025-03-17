@@ -1,0 +1,63 @@
+{
+  "test_code": "LGL02",
+  "test_name": "Farm plot overlaps with concession areas",
+  "test_group": "Compliance",
+  "geospatial_input": "Geopoint or polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Compliance risk",
+  "reference_data": "Concession layers from governmental or open sources",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "This compliance test checks whether any of the farm plots are overlapping with official concession areas. In case of any overlap, the farm data is classified as a medium risk.",
+  "technical_details": "Reference data is first reduced to the areas where the farm plot(s) are located, and then checked for overlaps with the farm plots. The percentage of overlap is calculated but any overlap is classified as medium risk. No high or critical risk scores are given.",
+  "background": "Local regulations should be followed during production according to EUDR. Concession areas indicate a certain land use. Any concession areas that are not designated for farming (of the relevant crops) are used as reference data in this test. Farm plots located within or overlapping with these concession areas are given a medium risk.",
+  "exceptions": "NA is returned for farm plots located outside the country borders.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "No overlap",
+        "description": "No overlap with concession areas is tolerated."
+      },
+      "medium_score": {
+        "value": "Any overlap",
+        "description": "Any overlap with (or geopoints located inside) an area is classified as medium risk."
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "critical_score": {
+        "value": "[not used]",
+        "description": ""
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/LGL02.png",
+    "correction": [
+      {
+        "title": "Conduct Field Verification or Send Query",
+        "action": "Verify farm plots overlapping with concession areas through field visits or queries.",
+        "owner": "Field Team",
+        "steps": [
+          "Send queries to farmer leaders or mapping agents for confirmation.",
+          "Visit farms to verify if they are in concession areas.",
+          "Contact the concession owner to confirm there is no risk to future farming activities and no incidence of illegality of farming activity in these areas."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Display Concession Areas in Mapping Software",
+        "action": "Include concession areas as a layer in mapping software.",
+        "owner": "Back Office",
+        "steps": [
+          "Incorporate concession data layers into the software used by mapping agents.",
+          "Regularly update the layers to ensure they reflect the latest concession boundaries.",
+          "Train mapping agents on how to recognize these areas."
+        ]
+      }
+    ]
+  }
+}

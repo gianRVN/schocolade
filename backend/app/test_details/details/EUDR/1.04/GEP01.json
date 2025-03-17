@@ -1,0 +1,89 @@
+{
+  "test_code": "GEP01",
+  "test_name": "Farm plot is extremely small",
+  "test_group": "Data Quality",
+  "geospatial_input": "Polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Farm size risk",
+  "threshold_specificity": "universal",
+  "domain": "Geospatial",
+  "short_description": "GEP01 identifies farms that are unusually small. See Severity Thresholds for which sizes are considered small.",
+  "technical_details": "The area of polygons is calculated and compared to a predetermined threshold. The threshold is determined by what is considered to be a practical size for farms in the region.",
+  "background": "Sometimes very small parcels are registered by accident. Parcels smaller than 0.05 Ha are very unlikely to be a plantation and are therefore classified as critical, indicating a lower quality dataset.",
+  "exceptions": "NA is returned for geopoints. The test is skipped for datasets with only geopoints.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": ">0.1 Ha",
+        "description": "Farm parcels of this size fall within the reasonable range and are not too small."
+      },
+      "medium_score": {
+        "value": "0.05 - 0.1 Ha",
+        "description": "Farm parcels of this size are rather small and raise doubts about the accuracy of the mapping."
+      },
+      "high_score": {
+        "value": "<0.05 Ha",
+        "description": "Farm parcels of this size are very small and most likely incorrect."
+      },
+      "critical_score": {
+        "value": "[not used]",
+        "description": null
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GEP01.png",
+    "correction": [
+      {
+        "title": "Dataset Review",
+        "action": "Review farm plot datasets for polygons that are smaller than the minimum size threshold.",
+        "owner": "Back Office",
+        "steps": [
+          "Run a data check to flag farm plots that are less than 0.05 hectares. For context, 0.05 hectares is equivalent to a plot measuring 25 meters by 20 meters.",
+          "Notify mapping agents of flagged plots and request verification from the field.",
+          "Ensure corrected data meets the minimum size threshold before resubmitting it to the EUDR Information System or other relevant platforms."
+        ]
+      },
+      {
+        "title": "Farm Verification and Remapping",
+        "action": "Verify the size of farm plots that are flagged as being smaller than the minimum threshold.",
+        "owner": "Field Team",
+        "steps": [
+          "Mapping agents are notified to confirm the size of the farm plot through a phone call or farm visit.",
+          "If the farmer confirms the plot size, keep the data and add notes to verify its accuracy.",
+          "If the farmer denies owning a plot of that size, agents should remap the farm plot to show its true boundaries and size."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Quality-Oriented Incentive Structure",
+        "action": "Implement a payment model that incentivizes data quality over the quantity of farm plots mapped.",
+        "owner": "Field Team",
+        "steps": [
+          "Adopt a compensation structure that combines a base salary with performance components linked to good data quality rather than the number of mapped plots.",
+          "Monitor data quality regularly to ensure that mapping agents prioritize accuracy."
+        ]
+      },
+      {
+        "title": "Clarity on Farm Boundaries",
+        "action": "Define and clarify farm plot boundaries as an area of particular planted crops, dedicated cultivation area, or the whole plot owned by the farmer which includes other land use (e.g. housing, ranch, etc.).",
+        "owner": "Field Team",
+        "steps": [
+          "Clarify during the mapping agents training on the defined boundaries to avoid agents from only mapping the small planted area of the whole plot.",
+          "Add notes in the mapping form if the area mapped is just a small part of the bigger plot used for other purposes (e.g. house backyard dedicated for farming)."
+        ]
+      },
+      {
+        "title": "Minimum Farm Plot Size Policy",
+        "action": "Establish a policy that defines a minimum farm plot size for mapping based on local norms.",
+        "owner": "Field Team",
+        "steps": [
+          "Set a minimum farm plot size that reflects the practical norms for the region.",
+          "Instruct mapping agents not to map farm plots below this threshold unless special circumstances are verified and documented."
+        ]
+      }
+    ]
+  }
+}

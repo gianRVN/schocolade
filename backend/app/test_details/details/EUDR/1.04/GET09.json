@@ -1,0 +1,36 @@
+{
+  "test_code": "GET09",
+  "test_name": "Farm plot polygon is invalid",
+  "test_group": "Data Quality",
+  "geospatial_input": "Polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "General data quality risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "This test checks whether a polygon is valid according to the [OGC standard](https://www.ogc.org/publications/standard/sfa/), section 6.1.11 Polygon, Triangle.",
+  "technical_details": "The OGC standard outlines several assertions defining a polygon. If a polygon does not meet all of these assertions, it is not valid. In Verify, this check is done automatically.",
+  "background": "Although validity is not required by the EUDR itself, many systems cannot handle invalid polygons. For example, the [EUDR Information System](https://circabc.europa.eu/ui/group/34861680-e799-4d7c-bbad-da83c45da458/library/adebc1da-4e60-4479-83dd-ee344607c6f9/details?download=false) is explicitly not accepting invalid polygons.",
+  "exceptions": "NA is returned for farm plots represented by geopoints. This test is skipped for datasets containing only geopoints.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "Polygon is valid",
+        "description": "This polygon has no issues."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "critical_score": {
+        "value": "Polygon is invalid",
+        "description": "A polygon can have one or more reasons for invalidity."
+      }
+    }
+  }
+}

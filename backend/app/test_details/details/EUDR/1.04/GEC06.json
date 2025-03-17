@@ -1,0 +1,80 @@
+{
+  "test_code": "GEC06",
+  "test_name": "Farm plot is duplicated",
+  "test_group": "Data Quality",
+  "geospatial_input": "Geopoint or Polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Farm location risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "GEC06 tests whether the dataset contains a duplicate of a farm record geometry.",
+  "technical_details": "Farm plot geometries are checked for duplication. A duplication is defined as identical geometries. If a duplication is detected, all farm plots are assigned a risk score based on the thresholds configured for the test.",
+  "background": "A duplication can occur either due to poor data management, or during the merge of multiple datasets. In either case, duplications should be resolved to keep consistency and avoid counting the same farm plot twice (or more).",
+  "exceptions": "NA is returned for farm plots without a geometry.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "No duplication",
+        "description": "No duplication is acceptable for good data quality."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "critical_score": {
+        "value": "≥1 duplication",
+        "description": "Duplication that renders the farm plot quality unreliable and unusable."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GEC06.png",
+    "correction": [
+      {
+        "title": "Database Validation for Duplicates",
+        "action": "Implement database validation rules to automatically detect and resolve duplicates.",
+        "owner": "Back Office",
+        "steps": [
+          "Upon detecting duplicates, trigger a process to either retain the most recent or accurate farm plot and set the duplicated farmer ID to inactive or discarded.",
+          "Ensure proper documentation and validation of changes to maintain accurate records."
+        ]
+      },
+      {
+        "title": "Manual Review for Significant Duplications",
+        "action": "Review and manually resolve duplications with significant overlaps or discrepancies.",
+        "owner": "Back Office",
+        "steps": [
+          "Flag significant duplications (e.g., more than one identical polygon) for manual review.",
+          "Investigate whether the duplication was caused by data merging errors or mapping inaccuracies.",
+          "Correct the records, ensuring the valid farm plot is retained and the duplicated entry is discarded or marked inactive."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Database Validation to Identify Duplicates",
+        "action": "Implement a validation process that continuously checks for duplicate farm plots.",
+        "owner": "Back Office",
+        "steps": [
+          "Configure the database to automatically flag duplicates, ensuring consistency in farm plot records.",
+          "Upon detection, the system should trigger a validation process to determine which farm plot geometry is accurate and discard or deactivate the duplicate."
+        ]
+      },
+      {
+        "title": "Regular Review of Farm Plots",
+        "action": "Periodic review and remapping of farm plots to ensure up-to-date records.",
+        "owner": "Field Team",
+        "steps": [
+          "Perform a comprehensive review of farm plots on a regular basis to account for changes in land ownership or use.",
+          "Remap farms where ownership or land use has changed to ensure the database reflects the current status of the farm."
+        ]
+      }
+    ]
+  }
+}

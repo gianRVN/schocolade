@@ -1,0 +1,71 @@
+{
+  "test_code": "GER01",
+  "test_name": "Farm is outside of country boundary",
+  "test_group": "Data Quality",
+  "geospatial_input": "Geopoint or polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Farm location risk",
+  "reference_data": "National borders (inland and marine)",
+  "threshold_specificity": "universal",
+  "domain": "Geospatial",
+  "short_description": "GER01 checks whether a farm’s coordinates are situated inside the country borders from where the crops are sourced.",
+  "technical_details": "This test checks if a farm’s geopoint or polygon is within the correct country borders. A farm is either wholly inside a country’s borders, partially within the borders (crossing the boundary), or wholly outside the borders. For farms wholly outside the borders, the distance between the farm and the border is calculated and included in the risk score. If a dataset contains records from multiple countries, an extra column is required indicating the country a farm belongs to.",
+  "background": "If a farm is found to be outside of its country borders, there are two possible scenarios: Either it is a mapping error and the location of the farm cannot be trusted. Or a farm from a neighbouring country has been mapped and its crops are being sold to the supplier as if it was grown within the national boundaries. The latter case often occurs in cases where it is profitable to sell crops in another country (e.g., because farmgate prices are higher on the other side of the border).",
+  "exceptions": "",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "Inside borders",
+        "description": "Ideally, farms are located inside their assigned country borders."
+      },
+      "medium_score": {
+        "value": "Crossing border (0 m)",
+        "description": "Especially close to the border, farms may only be partly located inside their assigned borders. This can be due to errors, or imprecise mappings."
+      },
+      "high_score": {
+        "value": "1-500 m",
+        "description": "If a farm is fully outside of the country’s border, we grant a buffer of maximal 500 m for measuring errors, or imprecise country border data."
+      },
+      "critical_score": {
+        "value": "≥500 m",
+        "description": "If a farm is fully located outside of their assigned country, and more than 500m away from their country border, it is classified as a critical risk."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GER01.png",
+    "correction": [
+      {
+        "title": "Conduct On-Ground Field Verification",
+        "action": "Verify if the farm plot overlaps or is outside country borders.",
+        "owner": "Field Team",
+        "steps": [
+          "Confirm the farm plot location and ownership on the ground.",
+          "If a plot crosses borders, check farmer registration to determine country alignment.",
+          "Exclude farms fully outside borders or reclassify cross-border farms accordingly."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Improving Geo-coordinate Mapping Precision",
+        "action": "Ensure accurate geo-coordinates during data collection.",
+        "owner": "Field Team",
+        "steps": [
+          "Use consistent mapping standards and verify geo-coordinates' accuracy.",
+          "Implement advanced remote sensing technologies to minimise errors."
+        ]
+      },
+      {
+        "title": "Show Country Borders in Mapping Software",
+        "action": "Add country borders as a visual layer in mapping software.",
+        "owner": "Back Office",
+        "steps": [
+          "Integrate country boundaries into mapping software for real-time border validation.",
+          "Alert mapping agents when a farm plot is close to or crossing a border to prevent errors."
+        ]
+      }
+    ]
+  }
+}

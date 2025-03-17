@@ -1,0 +1,139 @@
+{
+  "test_code": "GEP03",
+  "test_name": "Farm plot is extremely large",
+  "test_group": "Data Quality",
+  "geospatial_input": "Polygon",
+  "attribute_input": null,
+  "test_version": "1.02",
+  "risk_classification": "Farm size risk",
+  "threshold_specificity": "Country exceptions apply",
+  "domain": "Geospatial",
+  "short_description": "GEP03 checks whether the total size of a farm is too large to be plausible.",
+  "technical_details": "This test calculates the area of a polygon and checks whether it surpasses a predetermined threshold (see Severity Thresholds).",
+  "background": "Although farms can vary considerably in size, some sizes can be reasonably rejected. Farm sizes are dependent on crops and region; therefore, thresholds can be adapted.",
+  "exceptions": "NA is returned for geopoints.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "<20 Ha",
+        "description": "Most smallholder farm sizes are well below 20 Ha."
+      },
+      "medium_score": {
+        "value": "20-30 Ha",
+        "description": "Farms of these sizes are considered unusually large but do occasionally occur."
+      },
+      "high_score": {
+        "value": "30-50 Ha",
+        "description": "Farms of these sizes are highly uncommon and have a serious chance of being the result of mapping error."
+      },
+      "critical_score": {
+        "value": "≥50 Ha",
+        "description": "For most commodities and countries, farm sizes exceeding 50 Ha are implausible and the result of a mapping error."
+      }
+    },
+    "countries": {
+      "BR": {
+        "universal": {
+          "low_score": {
+            "value": "<100 Ha"
+          },
+          "medium_score": {
+            "value": "100-500 Ha"
+          },
+          "high_score": {
+            "value": "500-1000 Ha"
+          },
+          "critical_score": {
+            "value": "≥1000 Ha"
+          }
+        }
+      },
+      "EC": {
+        "universal": {
+          "low_score": {
+            "value": "<50 Ha"
+          },
+          "medium_score": {
+            "value": "50-100 Ha"
+          },
+          "high_score": {
+            "value": "100-500 Ha"
+          },
+          "critical_score": {
+            "value": "≥500 Ha"
+          }
+        }
+      },
+      "USA": {
+        "SOY": {
+          "low_score": {
+            "value": "<2000 Ha"
+          },
+          "medium_score": {
+            "value": "2000-4999 Ha"
+          },
+          "high_score": {
+            "value": "5000-9999 Ha"
+          },
+          "critical_score": {
+            "value": "≥10000 Ha"
+          }
+        }
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GEP03.png",
+    "correction": [
+      {
+        "title": "Field Verification and Remapping",
+        "action": "Verify large farm plots and remap if necessary.",
+        "owner": "Field Team",
+        "steps": [
+          "Agents visit the farm to confirm the plot size and validate the data.",
+          "If the farmer confirms the size, keep the data and add any relevant notes.",
+          "If possible, ask farmers if the plot is registered into multiple land documents (under the same or different ownership name).",
+          "If the size is incorrect, remap the plot with help from the farmer and possibly neighbours or farmer leaders as witnesses."
+        ]
+      },
+      {
+        "title": "Dataset Review for Large Farms",
+        "action": "Review farm plot datasets for polygons exceeding the maximum size threshold.",
+        "owner": "Back Office",
+        "steps": [
+          "Notify mapping agents of flagged plots and request field verification or remapping as necessary.",
+          "Ensure the corrected data meets the size requirements before submitting it again to the data platforms."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Contextual Information for Larger Farm Plots",
+        "action": "Ensure agents provide context information when dealing with large farm plots.",
+        "owner": "Field Team",
+        "steps": [
+          "Train agents to document additional information about large farm plots, including farmer interviews or evidence supporting the farm’s size.",
+          "Include this context in the data submission to help verify the farm plot's validity."
+        ]
+      },
+      {
+        "title": "Software Feature to Prevent Large Farm Plots",
+        "action": "Implement software features to warn or prevent the mapping of excessively large farm plots.",
+        "owner": "Back Office",
+        "steps": [
+          "Ensure mapping software calculates farm plot sizes during data collection and provides a warning if the expected maximum size is exceeded.",
+          "In cases where the size exceeds the threshold, the software should prevent saving the data or prompt agents to review and confirm the farm plot size."
+        ]
+      },
+      {
+        "title": "Boundary Mapping Witness",
+        "action": "Use witnesses to verify farm plot boundaries during the mapping process.",
+        "owner": "Field Team",
+        "steps": [
+          "Encourage mapping agents to include one or two witnesses (e.g., neighbours or farmer leaders) during the mapping process to ensure the reliability of large farm plot boundaries.",
+          "Incorporate this practice into the mapping protocol and agent training materials to prevent errors and ensure data accuracy."
+        ]
+      }
+    ]
+  }
+}

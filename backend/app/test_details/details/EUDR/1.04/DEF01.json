@@ -1,0 +1,81 @@
+{
+  "test_code": "DEF01",
+  "test_name": "Farm plot overlaps with deforestation alert (public maps)",
+  "test_group": "Compliance",
+  "geospatial_input": "Geopoint or Polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Compliance risk",
+  "threshold_specificity": "universal",
+  "domain": "geospatial",
+  "short_description": "This compliance test checks whether a farm plot is overlapping with deforestation alerts. In case of any overlap, the farm plot is classified as a critical risk.",
+  "technical_details": "Reference data for deforestation alerts is sourced from public sources. It is then filtered to only include deforestation alerts later than 31st December 2020 (see Background). Then, farm plots are checked for any overlaps or intersections with the reference data.",
+  "background": "Increasingly, remote sensing data (satellite imagery) becomes available that monitors deforestation around the globe. This data is taken as a reference to check the origins of certain commodities. With the new EUDR regulation, commodities from land deforested after 31st Dec 2020 are not allowed. Note that deforestation (according to the EUDR) is not removal of trees but change in land type, i.e. forest becoming agricultural.",
+  "exceptions": "NA is returned for farm plots located outside the country borders.",
+  "test_thresholds": {
+    "polygon": {
+      "low_score": {
+        "value": "no overlap",
+        "description": "No overlap with deforestation areas is tolerated."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "critical_score": {
+        "value": "any overlap",
+        "description": "Any overlap with an area alerted for deforestation immediately constitutes a critical risk."
+      }
+    },
+    "geopoint": {
+      "low_score": {
+        "value": "≥300m distance to closest deforestation area",
+        "description": "If only a geopoint is provided, 300m distance gives sufficient assurance that the farm plot is not overlapping with a deforestation area."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "high_score": {
+        "value": "<300m distance to closest deforestation area",
+        "description": "If only a geopoint is provided, a distance less than 300m is not sufficient to assure no overlap."
+      },
+      "critical_score": {
+        "value": "within a deforestation area",
+        "description": "Any overlap with an area alerted for deforestation immediately constitutes a critical risk."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/DEF01.png",
+    "correction": [
+      {
+        "title": "Field Verification",
+        "action": "Verify overlap between the farm plot and deforested areas.",
+        "owner": "Field Team",
+        "steps": [
+          "Visit the site to check if the farm overlaps with deforested land.",
+          "If overlap is confirmed, exclude the volume from the supply chain for the EU market and segregate noncompliant volumes.",
+          "Document and update the farm's status in the cooperative's database."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Educate Aggregators and Farmers on Deforestation Practices",
+        "action": "Raise awareness about deforestation and its regulatory implications.",
+        "owner": "Back Office",
+        "steps": [
+          "Train farmers and aggregators on EUDR's deforestation definitions and non-compliance.",
+          "Ensure all stakeholders understand what constitutes deforestation under the EUDR.",
+          "Regularly conduct educational programs on sustainable farming and compliance.",
+          "Use tools (e.g., deforestation maps or open-source software) to identify if the farm area is near deforested zones."
+        ]
+      }
+    ]
+  }
+}

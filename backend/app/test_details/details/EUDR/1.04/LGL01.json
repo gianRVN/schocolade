@@ -1,0 +1,78 @@
+{
+  "test_code": "LGL01",
+  "test_name": "Farm overlaps with protected areas",
+  "test_group": "Compliance",
+  "geospatial_input": "Geopoint or polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Compliance risk",
+  "reference_data": "See Appendix",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "This compliance test checks whether any of the farm plots are overlapping with protected areas where farming is not allowed. In case of any overlap, the farm data is immediately classified as a critical risk.",
+  "technical_details": "Reference data is first reduced to the areas where the farm plots are located, and then checked for overlaps with the farm plots. The percentage of overlap is calculated but any overlap is classified as critical risk. If geopoints are located within an area, this is classified as 100% overlap.",
+  "background": "Protected areas are areas where farming is prohibited. Additionally, with the new EUDR regulation, operators in the EU have a due diligence to prove their products are produced following relevant legislation in the origin country. Sourcing from protected areas would violate this.",
+  "exceptions": "NA is returned for farm plots located outside the country borders.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "No overlap",
+        "description": "No overlap with protected areas is tolerated."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "critical_score": {
+        "value": "Any overlap",
+        "description": "Any overlap with a protected area immediately constitutes a critical risk. A geopoint located in such an area is classified as overlap."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/LGL01.png",
+    "correction": [
+      {
+        "title": "Field Verification for Protected Areas",
+        "action": "Conduct field verification for farms overlapping with protected areas to confirm data validity.",
+        "owner": "Field Team",
+        "steps": [
+          "Visit the farm to determine whether it is within a protected area.",
+          "If confirmed, exclude the volume from this plot from the supply chain with the EU as destination. Segregate this EUDR noncompliant volume from compliant volume."
+        ]
+      },
+      {
+        "title": "Remap and Exclude Farms",
+        "action": "Remap the farm plot or discard it if it overlaps significantly with protected areas.",
+        "owner": "Field Team",
+        "steps": [
+          "For any overlaps, remap the farm plot and exclude it if necessary."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Display Protected Area Layer in Mapping Software",
+        "action": "Ensure mapping software provides an option to display protected forest areas.",
+        "owner": "Back Office",
+        "steps": [
+          "Integrate reliable vector layers for protected areas in field mapping tools.",
+          "Alert mapping agents when farm plots overlap with these areas during data collection."
+        ]
+      },
+      {
+        "title": "Train Mapping Agents on Protected Areas",
+        "action": "Educate mapping agents on protected areas and legal boundaries.",
+        "owner": "Field Team",
+        "steps": [
+          "Ensure agents understand the importance of protected areas in mapping.",
+          "Provide training on how to adjust boundaries to avoid protected regions."
+        ]
+      }
+    ]
+  }
+}

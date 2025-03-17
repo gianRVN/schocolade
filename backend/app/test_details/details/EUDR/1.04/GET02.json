@@ -1,0 +1,71 @@
+{
+  "test_code": "GET02",
+  "test_name": "Farm has extremely short boundary segments",
+  "test_group": "Data Quality",
+  "geospatial_input": "Polygon",
+  "attribute_input": null,
+  "test_version": "1.01",
+  "risk_classification": "General data quality risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "GET02 calculates the average length in metres of the boundary segments per polygon. If the average length is too short, it counts as a risk.",
+  "technical_details": "The average length of the boundary segments of a polygon is determined by calculating the length of each boundary segment and then taking the average value of all the polygon's segment lengths.",
+  "background": "Operators have varying methodologies and standards for field data collection. Some operators only register GNSS points at significant junctions or landmarks. Other operators take GNSS points every several metres, creating a highly detailed polygon. Keeping track of the distance per vertex gives insight into the operator consistency when surveying a farm.",
+  "exceptions": "NA is returned for farm plots represented by geopoints and for farm plots with a missing geometry. The test is skipped for datasets with only geopoints.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": ">3m average segment length",
+        "description": "This is the minimum, according to good surveying practices."
+      },
+      "medium_score": {
+        "value": "2-3m average segment length",
+        "description": "With such short boundary segments, too many unnecessary points have been recorded. It is not ideal mapping practice but acceptable."
+      },
+      "high_score": {
+        "value": "<2m average segment length",
+        "description": "Very short boundary segments indicate poor mapping practices."
+      },
+      "critical_score": {
+        "value": "[not used]",
+        "description": ""
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GET02.png",
+    "correction": [
+      {
+        "title": "Data Validation for Short Segments",
+        "action": "Review farm plot data for boundary segments that are too short, indicating redundant points.",
+        "owner": "Back Office",
+        "steps": [
+          "Collect all flagged plots before submitting them to mapping agents for further investigation.",
+          "Instruct mapping agents to remove redundant points and streamline the boundary before submitting the corrected data."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Boundary Mapping Approach",
+        "action": "Instruct mapping agents on best practices for boundary mapping to avoid unnecessary points along straight lines.",
+        "owner": "Field Team",
+        "steps": [
+          "Ask the farmer about the overall shape of the farm plot or use the information on the land document, if any, to help identify the number of points before walking around the farm plot.",
+          "Mapping agents should capture points at boundary corners or key junctures, avoiding placing points every few steps along straight segments.",
+          "Train agents to focus on capturing essential boundary points, which improves data processing efficiency and reduces mapping errors."
+        ]
+      },
+      {
+        "title": "Data Collection Policies for Boundary Validation",
+        "action": "Lead the implementation of mapping software features that validate boundary segments during data collection.",
+        "owner": "Back Office",
+        "steps": [
+          "Set up policies that flag farm plots with excessively short boundary segments and require further review.",
+          "Ensure mapping software alerts agents when points are too close together, prompting them to adjust and avoid redundant points."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "test_code": "GER03",
+  "test_name": "Farm is far away from the aggregator",
+  "test_group": "Data Quality",
+  "geospatial_input": "Geopoint or Polygon",
+  "attribute_input": [
+    "Aggregator name",
+    "Aggregator ID"
+  ],
+  "test_version": "1.01",
+  "risk_classification": "Farm location risk",
+  "threshold_specificity": "Country and commodity exceptions apply",
+  "domain": "geospatial",
+  "short_description": "GER03 calculates the distance between farms and their associated aggregator (e.g. cooperative, warehouse, mill, depot, etc.).",
+  "technical_details": "This test calculates the distance between farms and their respective aggregator warehouse or depot. Therefore, the locations (points) of the aggregator (e.g. cooperative, warehouse, mill, depot, etc.) are required. Ideally, this data is included as a field in the geometry attribute data. Often however, this data is provided in an external file and will then be matched as part of the data preparation. If aggregator warehouse location points are not provided at all, they are simulated by calculating the centroid point of all polygons associated with a particular aggregator.",
+  "background": "For most commodities, farms should generally be within a reasonable distance of their aggregator warehouses or depots, given that aggregators source crops within a certain area, either defined by the logistical costs, the perishability and/or storage life of the crop.",
+  "exceptions": "NA is returned if the farm plot has missing aggregator information. NA is returned if the farm plot does have an aggregator name/ID but no aggregator location and the aggregator has less than 50 farm plots associated with it.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "<50 km",
+        "description": "Distances of up to this range are normal and acceptable."
+      },
+      "medium_score": {
+        "value": "50-75 km",
+        "description": "Distances of this range are uncommon but possible."
+      },
+      "high_score": {
+        "value": "75-100 km",
+        "description": "Distances of this range are rare and are likely due to misattribution of aggregators."
+      },
+      "critical_score": {
+        "value": "≥100 km",
+        "description": "It is implausible that aggregators cover an area of this size, which indicates aggregator misattribution."
+      }
+    },
+    "countries": {
+      "BR": {
+        "cocoa": {
+          "low_score": {
+            "value": "<100 km",
+            "description": ""
+          },
+          "medium_score": {
+            "value": "100-300 km",
+            "description": ""
+          },
+          "high_score": {
+            "value": "300-500 km",
+            "description": ""
+          },
+          "critical_score": {
+            "value": "≥500 km",
+            "description": ""
+          }
+        },
+        "coffee": {
+          "low_score": {
+            "value": "<50 km",
+            "description": ""
+          },
+          "medium_score": {
+            "value": "50-100 km",
+            "description": ""
+          },
+          "high_score": {
+            "value": "100-300 km",
+            "description": ""
+          },
+          "critical_score": {
+            "value": "≥300 km",
+            "description": ""
+          }
+        },
+        "soy": {
+          "low_score": {
+            "value": "<100 km",
+            "description": ""
+          },
+          "medium_score": {
+            "value": "100-200 km",
+            "description": ""
+          },
+          "high_score": {
+            "value": "200-400 km",
+            "description": ""
+          },
+          "critical_score": {
+            "value": "≥400 km",
+            "description": ""
+          }
+        },
+        "palm": {
+          "low_score": {
+            "value": "<100 km",
+            "description": ""
+          },
+          "medium_score": {
+            "value": "100-200 km",
+            "description": ""
+          },
+          "high_score": {
+            "value": "200-300 km",
+            "description": ""
+          },
+          "critical_score": {
+            "value": "≥300 km",
+            "description": ""
+          }
+        }
+      },
+      "NG": {
+        "universal": {
+          "low_score": {
+            "value": "<50 km",
+            "description": ""
+          },
+          "medium_score": {
+            "value": "50-75 km",
+            "description": ""
+          },
+          "high_score": {
+            "value": "[not used]",
+            "description": ""
+          },
+          "critical_score": {
+            "value": "[not used]",
+            "description": ""
+          }
+        }
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GER03.png",
+    "correction": [
+      {
+        "title": "Analyse and Resolve Individual Cases",
+        "action": "Review farm plots located far from the aggregator.",
+        "owner": "Field Team",
+        "steps": [
+          "Identify errors in farm-cooperative assignments and correct them.",
+          "Ensure accurate aggregator data is reflected in the farm plot attribute table.",
+          "Provide written explanations for verified outliers."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Provide More Info on Farm Plots Registered in the Aggregator",
+        "action": "Collect and verify farm plot location details (department, region, district) in cooperative registers.",
+        "owner": "Back Office",
+        "steps": [
+          "Verify if farm plots are registered near the aggregator’s operations using location data.",
+          "Check discrepancies and correct any misattributions.",
+          "Ensure that a written explanation is added if farm plots are verified to be far from the aggregator."
+        ]
+      }
+    ]
+  }
+}

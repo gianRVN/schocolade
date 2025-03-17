@@ -1,0 +1,81 @@
+{
+  "test_code": "GET03",
+  "test_name": "Farm has self-intersecting boundary segments",
+  "test_group": "Data Quality",
+  "geospatial_input": "Polygon",
+  "attribute_input": null,
+  "test_version": "1.01",
+  "risk_classification": "Farm size risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "GET03 checks whether polygons have self-intersecting boundary segments.",
+  "technical_details": "Self-intersects are detected by pairing all boundary segments of a polygon with each other and then checking to see if they intersect. Line intersections are only counted for each unique boundary segment combination.",
+  "background": "Self-intersections are an indication of poor surveying practices or standards and poor data management. Detection of self-intersections helps identify these parcels. Self-intersections also show parcels where GNSS points may have been captured with low accuracy, or where data was not turned into a proper polygon.\n\nAdditionally, the EUDR Information System does not accept any polygons with self-intersections ([Source](https://circabc.europa.eu/ui/group/34861680-e790-4d7c-bbad-da83c45da458/library/adebc1da-4e60-4479-83dd-ee344607c6f9/details?)).",
+  "exceptions": "NA is returned for farm plots represented by geopoints and for farm plots with a missing geometry. The test is skipped for datasets with only geopoints.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "0 self-intersects",
+        "description": "This is a correctly mapped farm. Farm polygons should not have any self-intersecting boundary segments."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "critical_score": {
+        "value": "≥1 self-intersects",
+        "description": "One or more self-intersects are indicative of poor data quality and mapping practice, and will not be accepted by the EUDR Information System."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GET03.png",
+    "correction": [
+      {
+        "title": "Remapping the Farm Plot",
+        "action": "Mapping agents to remap farm plots with self-intersecting boundary segments.",
+        "owner": "Field Team",
+        "steps": [
+          "Notify mapping agents of the identified self-intersections.",
+          "Mapping agents visit the farm to verify or remap the boundaries and adjust the intersecting segments."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Software Self-Intersection Detection",
+        "action": "Use mapping software that detects and prevents self-intersecting boundary segments in real-time during field mapping.",
+        "owner": "Field Team",
+        "steps": [
+          "Implement software that alerts mapping agents when a boundary segment self-intersects.",
+          "Incorporate feature in the software that allows agents to delete wrong boundary points.",
+          "Ensure mapping agents correct the boundary on-site, before finalizing the data, to avoid submitting polygons with self-intersections."
+        ]
+      },
+      {
+        "title": "Including Self-Intersections in Training Materials",
+        "action": "Incorporate self-intersections into training materials to help mapping agents understand and avoid these errors.",
+        "owner": "Field Team",
+        "steps": [
+          "Update training modules with visual examples of self-intersecting boundaries and instructions on how to avoid them.",
+          "Remind agents to walk around the farm plot and record coordinate points in sequence consistently (i.e. clockwise or counterclockwise).",
+          "Train agents to recognize and fix self-intersecting segments during the initial mapping process to reduce the need for remapping."
+        ]
+      },
+      {
+        "title": "Data Collection Policies for Boundary Validation",
+        "action": "Lead the implementation of policies that validate boundary segments during data collection, preventing self-intersecting segments from being finalized.",
+        "owner": "Back Office",
+        "steps": [
+          "Set up validation checks that flag self-intersecting segments during data submission.",
+          "Ensure mapping agents are notified and required to fix flagged issues before data is accepted."
+        ]
+      }
+    ]
+  }
+}

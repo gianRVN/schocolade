@@ -1,0 +1,95 @@
+{
+  "test_code": "ATT01",
+  "test_name": "Farmer name incorrect or illegible",
+  "test_group": "Data Quality",
+  "geospatial_input": null,
+  "attribute_input": [
+    "Farmer Name"
+  ],
+  "test_version": "1.01",
+  "risk_classification": "General data quality risk",
+  "threshold_specificity": "universal",
+  "domain": "attribute",
+  "short_description": "This test evaluates whether a farmer’s name is legible and sensible.",
+  "technical_details": "Farmer names are tested for different issues. If either of the following issues are detected, the farm record receives a medium risk:\n\na) The number of names per farmer is determined. If a farmer name contains more than 10 names (separated by “,”), an issue is detected.\nb) The percentage of numbers contained in a farmer name is determined. If the percentage exceeds 80%, an issue is detected.\nc) The percentage of symbols per farmer name is determined. If the percentage exceeds 80% an issue is detected.\nd) The farmer name contains one of the following words: 'farm', 'plot', or 'field'.\ne) The farmer name contains two or more numbers.\nf) The farmer name contains two or more symbols (excluding '-' symbol).",
+  "background": "Farmer names have to be accurate and uniquely identifiable. Unidentifiable names or names that are not clearly spelled could lead to misidentification of the person in the field. As names differ significantly across different origin countries, a generous threshold is applied, aimed at catching mostly technical issues. Note that farmer names are not required by EUDR. Therefore, the maximum score is a medium risk.",
+  "exceptions": "NA is returned for farm plots with a missing farmer name. This test is skipped for datasets without farmer names.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "0 issues",
+        "description": "This means that the farmer name is within the naming conventions of the dataset."
+      },
+      "medium_score": {
+        "value": "≥1 issue(s)",
+        "description": "Although the issues might be substantial, a farmer name is typically not mandatory."
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "critical_score": {
+        "value": "[not used]",
+        "description": ""
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/ATT01.png",
+    "correction": [
+      {
+        "title": "Review and Correct the Illegible Farmer Name",
+        "action": "Submissions by mapping agents should be reviewed regularly, and illegible farmer names corrected.",
+        "owner": "Back Office",
+        "steps": [
+          "Regularly review submissions for any illegible or inconsistent names.",
+          "Contact the cooperative or farmer to clarify the correct name.",
+          "Correct the farmer name in the database, ensuring accuracy."
+        ]
+      },
+      {
+        "title": "Phone Call for Name Clarification",
+        "action": "Clarify farmer names through a phone call to correct potential misidentifications.",
+        "owner": "Back Office",
+        "steps": [
+          "Inform the cooperative about the name inconsistency.",
+          "Place a call to the farmer to confirm the correct name.",
+          "Update the farmer’s name in the registry after verification."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Farmer Name Reference to National ID",
+        "action": "Ensure farmer names are accurately registered by referencing a national ID card.",
+        "owner": "Field Team",
+        "steps": [
+          "During registration, verify that the farmer's name matches the official national ID to avoid future discrepancies.",
+          "Where there are multiple IDs in use, there should be a standard policy specifying which ID to be used, and strict adherence to this policy should be enforced to avoid errors.",
+          "Implement this as a standard step across all mapping agents to ensure consistency."
+        ]
+      },
+      {
+        "title": "Data Accuracy Training for Mapping Agents",
+        "action": "Ensure accurate recording of farmer data.",
+        "owner": "Field Team",
+        "steps": [
+          "Clarify to the mapping agents that the farmer name registered in the mapping form is not a nickname. The formal name should be recorded with the nickname attached for easy identification. If the cooperative has a standard procedure for recording farmers' names and nicknames, that must be followed. Make sure the national ID name and the nickname are placed correctly in the data to avoid a mix-up.",
+          "Where a farmer does not have an ID card readily available at the time of mapping for verification, the cooperative executives should check and validate the information provided.",
+          "Avoid adding a number after the farmer's name for multiple different farm plots (e.g., John 1 for the first farm, John 2 for the second farm, etc.).",
+          "Remind agents to review any typos and strictly avoid adding titles (honorifics) that are not included in the national ID.",
+          "Strictly avoid adding pronouns such as ‘Mr.’ or ‘Ms.’"
+        ]
+      },
+      {
+        "title": "Add Validation to Farmer Name Entry",
+        "action": "Implement software validation to catch incorrect farmer names.",
+        "owner": "Back Office",
+        "steps": [
+          "Add validation rules that flag names containing unexpected characters, symbols, or numbers.",
+          "Alert the mapping agent with a pop-up to correct the name before submission, ensuring that no erroneous names are entered into the system and that the spelling of the name fully reflects the national ID."
+        ]
+      }
+    ]
+  }
+}

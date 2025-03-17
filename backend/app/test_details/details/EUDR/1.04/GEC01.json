@@ -1,0 +1,104 @@
+{
+  "test_code": "GEC01",
+  "test_name": "Farm plot overlap with other farm plot(s)",
+  "test_group": "Data Quality",
+  "geospatial_input": "Geopoint or Polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Farm location risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "GEC01 checks for overlaps between farm plots. Each plot (geopoint or polygon) is compared with all other polygons within the same dataset to assess the amount of overlap per farm plot, relative to their size.",
+  "technical_details": "For every farm plot (polygon), the total area that is overlapping with other farm plots (polygons) is calculated. If the farm plot overlaps with multiple other farm plots, the combined area of the overlaps is calculated to get an accurate result of the total area that is overlapping (absolute and %). Overlaps are defined as the area of a polygon that is shared with one or more other polygons, i.e., an overlap cannot exceed 100%.",
+  "background": "Collecting high-quality field data is challenging. The most common challenge is the accuracy of GPS mapping, especially in remote regions. Overlaps between farm plots are one of the most common issues. A pair of farm plots is considered to be overlapping if their polygons intersect, or if a geopoint is located within a polygon.",
+  "exceptions": "This test will be skipped if the dataset contains only geopoints, or no geometries at all. NA is returned for farm records without geometry data.",
+  "test_thresholds": {
+    "polygon": {
+      "low_score": {
+        "value": "< 5% overlap and does not contain any geopoint",
+        "description": "Small overlaps are within GPS device accuracy error margin and are therefore negligible."
+      },
+      "medium_score": {
+        "value": "5% - 15% overlap",
+        "description": "Material overlap but not necessarily problematic."
+      },
+      "high_score": {
+        "value": "15% - 30% overlap, or contains ≥1 geopoint(s), or 0-15% overlap and contains ≥1 geopoint(s)",
+        "description": "Material overlap that raises questions over veracity and reliability."
+      },
+      "critical_score": {
+        "value": "≥ 30% and not identical, or ≥15% overlap and contains ≥1 geopoint(s)",
+        "description": "Material overlap that renders the farm plot quality unreliable and unusable."
+      }
+    },
+    "geopoint": {
+      "low_score": {
+        "value": "Not located in any polygon",
+        "description": "Small overlaps are within GPS device accuracy error margin and are therefore negligible."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "critical_score": {
+        "value": "Located within ≥1 polygon",
+        "description": "Material overlap that renders the farm plot quality unreliable and unusable."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GEC01.png",
+    "correction": [
+      {
+        "title": "Minor Overlaps",
+        "action": "Query for remote verification; consider farm plot remapping.",
+        "owner": "Back Office",
+        "steps": [
+          "Inform cooperative, verify boundaries using satellite/GPS with local landmarks, and refine with cadastral maps if available"
+        ]
+      },
+      {
+        "title": "Major Overlaps",
+        "action": "Require immediate field remapping.",
+        "owner": "Back Office",
+        "steps": [
+          "Notify the cooperative, temporarily suspend polygon, check status of neighboring farmers, remap the field if both are active and verify with GIS tools"
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Technical Measures",
+        "action": "Technical strategies to prevent overlaps during mapping.",
+        "owner": "Field Team",
+        "steps": [
+          "Use consistent coordinate systems, allow GPS signal to stabilize",
+          "Synchronise data from previous mappings to avoid duplication",
+          "Describe permanent natural markers for boundaries with photos and coordinates"
+        ]
+      },
+      {
+        "title": "Witness Engagement",
+        "action": "Include witnesses such as neighbors or farmer leaders during the mapping process to ensure boundaries are verified.",
+        "owner": "Field Team",
+        "steps": [
+          "Map boundaries with witnesses (neighbors, farmer leaders) for accuracy"
+        ]
+      },
+      {
+        "title": "Mapping Software",
+        "action": "Use software features to synchronize geographies and prevent overlaps.",
+        "owner": "Back Office",
+        "steps": [
+          "Synchronise existing farm plot geographies during data collection",
+          "Incorporate a polygon synchronisation feature in the software"
+        ]
+      }
+    ]
+  }
+}

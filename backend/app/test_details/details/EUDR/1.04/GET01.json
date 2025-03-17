@@ -1,0 +1,90 @@
+{
+  "test_code": "GET01",
+  "test_name": "Farm has extremely few boundary vertices",
+  "test_group": "Data Quality",
+  "geospatial_input": "Polygon",
+  "attribute_input": null,
+  "test_version": "1.01",
+  "risk_classification": "Farm size risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "This test identifies farms with an unusually low number of boundary vertices, indicating poor mapping practices.",
+  "technical_details": "The number of unique vertices is counted per polygon and compared to a threshold to determine the risk. This test aims at checking the quality of data collection processes.",
+  "background": "A valid polygon requires at least three vertices (excluding closing point, else four). A polygon with three vertices would yield the shape of a triangle. Farm parcels often have irregular shapes, therefore a polygon with fewer vertices constitutes a risk.",
+  "exceptions": "NA is returned for farm plots with less than 3 unique vertices, for farm plots represented by geopoints, and for farm plots with a missing geometry. The test is skipped for datasets with only geopoints.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": ">3 unique vertices",
+        "description": "Six or more vertices generally indicate good and reliable mapping practices and data quality."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "high_score": {
+        "value": "3 unique vertices",
+        "description": "Triangular farm shapes are highly uncommon. Typically more vertices are necessary for an accurate representation."
+      },
+      "critical_score": {
+        "value": "[not used]",
+        "description": ""
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GET01.png",
+    "correction": [
+      {
+        "title": "Dataset Review for Missing Vertices",
+        "action": "Take the plots flagged by the software and coordinate the remapping process.",
+        "owner": "Back Office",
+        "steps": [
+          "Coordinate with mapping agents by sending out a request for farm plots that need to be remapped due to insufficient boundary points.",
+          "Note that there are instances that plots may have less than four geopoints. Cross-check and verify if the plot with less than four geopoints is due to error."
+        ]
+      },
+      {
+        "title": "Re-mapping Farm Plots",
+        "action": "Re-mapping the flagged farm plots.",
+        "owner": "Field Team",
+        "steps": [
+          "Mapping agents receive the flagged plots and visit the farms to re-map the boundaries with enough vertices (at least 4 unique boundary points).",
+          "Ask farmer confirmation or use the information of farm plot shape on the land document, if any, to confirm the number of vertices.",
+          "Ensure that the re-mapped boundaries accurately capture the farm's shape and submit the updated data for review."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Minimum Boundary Vertices Feature",
+        "action": "Implement mapping software that requires a minimum number of boundary points (vertices) before a farm plot can be saved.",
+        "owner": "Field Team",
+        "steps": [
+          "Ensure mapping software is set to require in general at least 4 boundary points (vertices) before completing and saving a polygon.",
+          "If a plot really just has 3 vertices, this should be explicitly confirmed and provided with comments. This topic is then checked by back officers.",
+          "Incorporate alerts that prompt mapping agents to add more points if a farm plot has too few vertices."
+        ]
+      },
+      {
+        "title": "Agent Training on Best Mapping Practices",
+        "action": "Provide training for mapping agents on the importance of capturing enough vertices for accurate boundary mapping.",
+        "owner": "Back Office",
+        "steps": [
+          "Educate mapping agents on why it's important to collect sufficient vertices for each farm plot, to avoid creating polygons with too few points.",
+          "Ensure agents understand that proper mapping reduces errors and avoids costly remapping."
+        ]
+      },
+      {
+        "title": "Data Collection Policies for Boundary Validation",
+        "action": "Use mapping software that validates farm boundaries during data collection, preventing plots with too few vertices from being finalized.",
+        "owner": "Back Office",
+        "steps": [
+          "Implement data checks during collection to flag polygons with too few vertices.",
+          "Ensure that software requests further mapping for flagged plots."
+        ]
+      }
+    ]
+  }
+}

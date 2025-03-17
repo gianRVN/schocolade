@@ -1,0 +1,64 @@
+{
+  "test_code": "ATP01",
+  "test_name": "Farmer has implausibly high number of farms",
+  "test_group": "Data Quality",
+  "geospatial_input": null,
+  "attribute_input": [
+    "Farmer ID"
+  ],
+  "test_version": "1.01",
+  "risk_classification": "Farmer authentication risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "attribute",
+  "short_description": "This test counts the number of farms that are associated with the same farmer ID and compares it to a predetermined threshold.",
+  "technical_details": "This test is relatively straightforward and simply calculates the number of farm records associated with a farmer ID and compares it to the predetermined severity thresholds.",
+  "background": "While it is common that one farmer is associated with multiple farms, it can be expected that too many farms per farmer is a risk for low data quality. Exceptional cases are certainly possible and should be accompanied with some contextual information.",
+  "exceptions": "NA is returned for farm plots missing a farmer ID. This test is skipped for datasets that do not contain farmer IDs.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "<10 farms per farmer",
+        "description": "Fewer than ten farms are reasonable to belong to and be cultivated by one farmer."
+      },
+      "medium_score": {
+        "value": "10-19 farms per farmer",
+        "description": "Some farmers might have more farms due to special circumstances, such as inheritance."
+      },
+      "high_score": {
+        "value": "20-99 farms per farmer",
+        "description": "This many farms per farmer is highly unlikely."
+      },
+      "critical_score": {
+        "value": "≥100 farms per farmer",
+        "description": "A person with that many farms is unlikely to be a farmer themselves. It is more likely a data error."
+      }
+    }
+  },
+  "resolution": {
+    "correction": [
+      {
+        "title": "Field Verification for Multiple Farm Plots",
+        "action": "Investigate farm plots assigned to the same farmer to ensure the accuracy of the data.",
+        "owner": "Field Team",
+        "steps": [
+          "Review farm plot records to identify farmers with more than the allowed number of farm plots.",
+          "Query cooperatives or farmer leaders to confirm plot ownership.",
+          "If discrepancies are found, conduct field visits to verify and remap plots, ensuring accurate ownership."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Quality-Oriented Incentive Structure for Mapping Agents",
+        "action": "Shift the focus from quantity to quality of data collection to avoid mapping errors.",
+        "owner": "Back Office",
+        "steps": [
+          "Implement an incentive structure rewarding agents for high-quality data.",
+          "Use a performance system combining base salary with data accuracy metrics.",
+          "Ask agents to refer to the number of plots based on the number of land documents owned by the farmer, if possible."
+        ]
+      }
+    ]
+  }
+}

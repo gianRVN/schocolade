@@ -1,0 +1,79 @@
+{
+  "test_code": "GER05",
+  "test_name": "Farm overlaps with built-up area",
+  "test_group": "Data Quality",
+  "geospatial_input": "Geopoint or Polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Farm location risk",
+  "reference_data": "Land use maps",
+  "threshold_specificity": "Universal",
+  "domain": "geospatial",
+  "short_description": "It is tested whether a farm plot overlaps with areas that are otherwise classified as residential or built-up areas.",
+  "technical_details": "The geospatial data of a farm plot is compared with reference datasets that include information about land uses, specifically urban or residential areas. For a polygon, if an overlap is detected, the amount of overlap is calculated and divided by the polygon's total area, resulting in a percentage-wise amount of overlap. For a geopoint, if an overlap is detected, the distance to the boundary of the built-up area is calculated.",
+  "background": "A close proximity between farms and urban areas is not uncommon; however, it is implausible that a farm overlaps to large extents with densely populated urban areas. It is more likely that the polygon's data is not entirely trustworthy. If a geopoint is located inside of a built-up area, this is tolerated with a low threshold.",
+  "exceptions": "NA is returned for farm plots outside of their origin country boundaries (see also GER01).",
+  "test_thresholds": {
+    "polygon": {
+      "low_score": {
+        "value": "no overlap",
+        "description": "Farms cannot overlap with built-up areas and good data will reflect this."
+      },
+      "medium_score": {
+        "value": "0-15% overlap",
+        "description": "Small overlaps are indicative of sub-optimal data quality or mapping practices but they are tolerated."
+      },
+      "high_score": {
+        "value": "15-30% overlap",
+        "description": "Larger overlaps are indicative of poor data quality and/or mapping practices."
+      },
+      "critical_score": {
+        "value": "≥30% overlap",
+        "description": "Overlaps of 30% or more are considered a considerable overlap and therefore a critical risk."
+      }
+    },
+    "geopoint": {
+      "low_score": {
+        "value": "no overlap",
+        "description": "A geopoint located outside of any built-up area is not presenting any risk."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "high_score": {
+        "value": "is inside area within 5m of boundary",
+        "description": "A geopoint within built-up areas are high risk if they are close to the border as the farm plot could extend into non-built-up areas."
+      },
+      "critical_score": {
+        "value": "is within area >5m away from boundary",
+        "description": "A geopoint that is clearly within built-up areas presents a critical risk."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GER05.png",
+    "correction": [
+      {
+        "title": "Field Verification or Query",
+        "action": "Verify farm plots for overlaps with residential areas.",
+        "owner": "Field Team",
+        "steps": [
+          "Conduct field verification or send queries to local leaders.",
+          "For significant overlaps, remap or remove the farm plot if verification confirms the overlap."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Mapping Accuracy and Additional Info",
+        "action": "Ensure detailed mapping in mixed land-use areas.",
+        "owner": "Back Office",
+        "steps": [
+          "Use high-quality base maps.",
+          "Train mapping agents to identify and document overlaps in mixed-use zones."
+        ]
+      }
+    ]
+  }
+}

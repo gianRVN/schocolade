@@ -1,0 +1,103 @@
+{
+  "test_code": "GEC09",
+  "test_name": "Farm is distant from farms with same farmer ID",
+  "test_group": "Data Quality",
+  "geospatial_input": "Polygon",
+  "attribute_input": [
+    "Farmer ID"
+  ],
+  "test_version": "1.01",
+  "risk_classification": "Farm size risk",
+  "threshold_specificity": "country exception",
+  "domain": "Geospatial",
+  "short_description": "GEC09 checks the distance between all farms that belong to the same farmer ID and indicates a risk if a farmer has farms that are too far away from each other.",
+  "technical_details": "This test calculates the centroid of all farm plots belonging to the same farmer. Then the distance between the centroid and the farm plot is calculated.",
+  "background": "It can be expected that farms belonging to the same farmer are within a certain proximity to each other. Reversely, this implies that farms located at a considerable distance from each other constitute a risk. All of a farmer’s farms are labelled as risky if a distance threshold is crossed. In the future, farms will be clustered prior to checking the distance, thereby making it easier to detect outliers.",
+  "exceptions": "NA is returned for records whose farmer only has one associated farm plot, or when the farmer ID is missing.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "≤10 km",
+        "description": "A single farmer’s farms spread within 10 km distance are plausible and common."
+      },
+      "medium_score": {
+        "value": "10-20 km",
+        "description": "Distances in this range are uncommon but not rare."
+      },
+      "high_score": {
+        "value": "20-50 km",
+        "description": "Farmer’s farms spread 20+ km apart have a high chance of being the result of errors in assigning the correct farmer ID and need to be inspected."
+      },
+      "critical_score": {
+        "value": "≥50 km",
+        "description": "Farmer’s farms spread 50+ km apart are implausible and indicate an issue with assigning farmer IDs or farm location."
+      }
+    },
+    "countries": {
+      "NG": {
+        "universal": {
+          "low_score": {
+            "value": "≤50 km",
+            "description": ""
+          },
+          "medium_score": {
+            "value": "50-100 km",
+            "description": ""
+          },
+          "high_score": {
+            "value": "100-200 km",
+            "description": ""
+          },
+          "critical_score": {
+            "value": "≥200 km",
+            "description": ""
+          }
+        }
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GEC09.png",
+    "correction": [
+      {
+        "title": "Analyse and Resolve Individual Cases",
+        "action": "Review farm plots that are flagged for exceeding the critical distance threshold and address the errors individually.",
+        "owner": "Field Team",
+        "steps": [
+          "Examine cases where farm plots belonging to the same farmer ID are located at the critical distance threshold.",
+          "Investigate potential causes such as incorrect matches between farm plot polygons and farmer IDs, or errors in cooperative records.",
+          "If necessary, remap the farm plots to correct any discrepancies and ensure accurate boundaries."
+        ]
+      },
+      {
+        "title": "Provide Additional Farmer Information",
+        "action": "Add more detailed information to the cooperative registers to help identify farm plots belonging to the same farmer.",
+        "owner": "Back Office",
+        "steps": [
+          "In cases where farmers are associated with multiple distant farm plots, ensure that additional information, such as secondary addresses or land use details, is included in the cooperative’s records.",
+          "If the distance between farm plots exceeds a certain threshold, this information may not be sufficient, and further investigation or remapping may be required to confirm data accuracy."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Enhanced Cooperative Registers",
+        "action": "Maintain accurate and detailed cooperative records to prevent farm plot distance errors.",
+        "owner": "Back Office",
+        "steps": [
+          "Ensure cooperatives record secondary addresses, additional land details, and ownership information for farmers with multiple plots.",
+          "Verify the accuracy of records, particularly for farm plots that exceed a critical distance threshold, and update the records as necessary."
+        ]
+      },
+      {
+        "title": "Farm Plot Review and Remapping",
+        "action": "Conduct periodic reviews of farm plots to verify the accuracy of farm plot boundaries.",
+        "owner": "Field Team",
+        "steps": [
+          "On a regular basis, perform a field review to identify changes in ownership or land use, and remap farms if necessary.",
+          "Remapping should involve the farmer and, if needed, neighboring farmers to ensure that the correct boundaries are recorded."
+        ]
+      }
+    ]
+  }
+}

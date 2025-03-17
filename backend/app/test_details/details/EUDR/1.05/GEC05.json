@@ -1,0 +1,101 @@
+{
+  "test_code": "GEC05",
+  "test_name": "Farm plot overlaps across aggregator datasets",
+  "test_group": "Data Quality",
+  "geospatial_input": "Geopoint or Polygon",
+  "attribute_input": [
+    "Aggregator name",
+    "Aggregator ID"
+  ],
+  "test_version": "1.00",
+  "risk_classification": "Farm location risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "GEC05 identifies overlapping farm plots that are associated with a different aggregator within a dataset.",
+  "technical_details": "Farms are first checked for geometric overlap (GEC01) followed by a check to see if both farm plots are associated with (farmer IDs within) different aggregators. Overlapping farms within different aggregators generally consist of two farm records but may be more. In either case, if a farm plot is marked as overlapping within different aggregators, all farm plots are assigned a risk score based on the thresholds configured for the test.",
+  "background": "This test is considered to be an extension of GEC01. It provides additional information that can be used for resolution, remediation, and more. \n\nIf farm plot overlaps occur across different aggregator datasets, this can reflect poor mapping techniques or disagreements on the boundaries in the field.",
+  "exceptions": "This test will be skipped if the dataset does not contain aggregator information. NA is returned for farm records with a missing aggregator. NA is returned if a farm plot geometry is null.",
+  "test_thresholds": {
+    "polygon": {
+      "low_score": {
+        "value": "Aggregator is different AND Polygon: < 5% overlap and does not contain any geopoint",
+        "description": "Small overlaps are within GPS device accuracy error margin and are therefore negligible."
+      },
+      "medium_score": {
+        "value": "Aggregator is different AND Polygon: 5% - 15% overlap and farmer ID is identical",
+        "description": "Material overlap but not necessarily problematic."
+      },
+      "high_score": {
+        "value": "Aggregator is different AND Polygon: 15% - 30% overlap, or contains ≥1 geopoint(s), or 0-15% overlap and contains ≥1 geopoint(s)",
+        "description": "Material overlap that raises questions over veracity and reliability."
+      },
+      "critical_score": {
+        "value": "Aggregator is different AND Polygon: ≥ 30%, or ≥15% overlap and contains ≥1 geopoint(s)",
+        "description": "Material overlap that renders the farm plot quality unreliable and unusable."
+      }
+    },
+    "geopoint": {
+      "low_score": {
+        "value": "Not located in any polygon",
+        "description": "Small overlaps are within GPS device accuracy error margin and are therefore negligible."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "critical_score": {
+        "value": "Located within ≥1 polygon",
+        "description": "Material overlap that renders the farm plot quality unreliable and unusable."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GEC05.png",
+    "correction": [
+      {
+        "title": "Cross-Aggregator Farm Verification",
+        "action": "Coordinate between different aggregators to resolve overlapping farm plots.",
+        "owner": "Field Team",
+        "steps": [
+          "Investigate the overlap by meeting with both aggregators and the farmers involved. Bigger overlaps often indicate boundary disputes or mapping errors.",
+          "For minor overlaps, adjust the redundant section of the plot. For significant overlaps, remap the affected plots with representatives from both aggregators present to ensure agreement on the boundaries.",
+          "Update the records with the corrected plots to prevent further overlaps in the aggregator’s dataset."
+        ]
+      },
+      {
+        "title": "Aggregator Coordination and Data Review",
+        "action": "Coordinate data reviews between different aggregators to identify and resolve overlapping plots.",
+        "owner": "Back Office",
+        "steps": [
+          "Assign risk score based on the severity of the overlap after running the GEC05 test.",
+          "Facilitate communication between the aggregators to ensure proper resolution, either through data correction or remapping."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Standardise Mapping Protocols for Aggregators",
+        "action": "Establish clear mapping protocols for aggregators to minimise overlaps.",
+        "owner": "Field Team",
+        "steps": [
+          "Provide aggregators with guidelines on how to avoid creating overlapping polygons within their dataset.",
+          "Ensure mapping agents check existing plots before adding new ones to prevent overlaps, especially within the same aggregator."
+        ]
+      },
+      {
+        "title": "Mapping Software with Overlap Alerts",
+        "action": "Use mapping software that flags overlapping plots during data collection.",
+        "owner": "Back Office",
+        "steps": [
+          "Ensure the software detects and flags overlapping plots within the same/different aggregator during mapping.",
+          "Regularly update training materials to include overlap detection and remediation methods."
+        ]
+      }
+    ]
+  }
+}

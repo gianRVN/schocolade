@@ -1,0 +1,80 @@
+{
+  "test_code": "GET04",
+  "test_name": "Farm has duplicate boundary vertices",
+  "test_group": "Data Quality",
+  "geospatial_input": "Polygon",
+  "attribute_input": null,
+  "test_version": "1.01",
+  "risk_classification": "General data quality risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "This test detects boundary vertices that are duplicated within the same polygon.",
+  "technical_details": "Duplicated boundary vertices are generally a sign of poor data quality and should be removed.",
+  "background": "There is a risk that during the surveying of a parcel multiple vertices are created at the same point. This means that duplicate vertices, adjacent to each other, within the polygon are created. Duplicated boundary vertices are typically an indicator of poor mapping practices.",
+  "exceptions": "NA is returned for farm plots represented by geopoints and for farm plots with missing geometry. The test is skipped for datasets with only geopoints.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "0 duplicates",
+        "description": "Ideally, no vertices are duplicated."
+      },
+      "medium_score": {
+        "value": "1-2 duplicates",
+        "description": "Any duplicate is indicative of sub-optimal data quality but one or two duplicates typically do not have a substantial negative impact."
+      },
+      "high_score": {
+        "value": "≥3 duplicates",
+        "description": "Three to four duplicates are reason for concern over the overall mapping accuracy and can impact data quality."
+      },
+      "critical_score": {
+        "value": "[not used]",
+        "description": ""
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GET04.png",
+    "correction": [
+      {
+        "title": "Using Software to Identify and Remove Duplicate Vertices",
+        "action": "Use mapping software that assists in removing duplicate vertices.",
+        "owner": "Field Team",
+        "steps": [
+          "Mapping agents use software tools to detect duplicate boundary points (vertices).",
+          "Duplicate points are deleted or merged during the field mapping process, ensuring the polygon’s integrity.",
+          "Re-map the boundary as needed to ensure the plot has accurate vertices and no duplicates."
+        ]
+      },
+      {
+        "title": "Dataset Review for Duplicate Vertices",
+        "action": "Review datasets to identify farm plots with duplicate boundary vertices.",
+        "owner": "Back Office",
+        "steps": [
+          "Notify mapping agents of flagged polygons, requesting them to verify and correct the vertices.",
+          "Ensure corrected data meets standards, with no duplicated boundary vertices."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Software Sync Features",
+        "action": "Use mapping software that can identify duplicate points in real-time and alert mapping agents to avoid saving them.",
+        "owner": "Field Team",
+        "steps": [
+          "Implement software that flags duplicate points as they are recorded, allowing agents to correct the error before submitting the data.",
+          "Ensure that the software prevents saving polygons with duplicate boundary vertices unless the issue is corrected."
+        ]
+      },
+      {
+        "title": "Data Collection Policies for Boundary Validation",
+        "action": "Implement policies that require validation of boundary vertices during data collection to avoid saving polygons with duplicates.",
+        "owner": "Back Office",
+        "steps": [
+          "Set up policies that require boundary validation during data submission to flag and fix any duplicate vertices.",
+          "Ensure mapping agents are trained to recognize and correct duplicates before completing the mapping process."
+        ]
+      }
+    ]
+  }
+}

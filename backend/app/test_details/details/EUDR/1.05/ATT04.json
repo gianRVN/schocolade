@@ -1,0 +1,100 @@
+{
+  "test_code": "ATT04",
+  "test_name": "Farm plot is recorded as a geopoint but estimated size is > 4Ha",
+  "test_group": "Data Quality",
+  "geospatial_input": "Geopoint only",
+  "attribute_input": [
+    "Farm size"
+  ],
+  "test_version": "1.00",
+  "risk_classification": "Farmer authentication risk",
+  "threshold_specificity": "universal",
+  "domain": "attribute",
+  "short_description": "For geopoints that include an estimated size, it is checked whether this size exceeds 4 Ha.",
+  "technical_details": "This test simply checks if the farm plot is recorded as a polygon if the recorded size is greater than 4 Ha.",
+  "background": "Farm plots can be recorded as either a single geopoint or a polygon that maps the boundaries of the entire plot. For smaller farms, a single geopoint is often sufficient, but for larger farms, a full polygon is required for better accuracy. EUDR requires farm plots greater than 4 Ha in size to be mapped as a polygon.",
+  "exceptions": "This test is skipped if the dataset only contains polygons.",
+  "test_thresholds": {
+    "polygon": {
+      "low_score": {
+        "value": "Recorded farm size is ≤4Ha",
+        "description": "No issue"
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "high_score": {
+        "value": "No farm size available",
+        "description": "If no farm size is available, it cannot be determined if a polygon is necessary for this farm plot."
+      },
+      "critical_score": {
+        "value": "Recorded farm size is >4Ha",
+        "description": "EUDR requires any farms with a size >4Ha to be represented as a polygon. A geopoint for farms >4Ha is not sufficient."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/ATT04.png",
+    "correction": [
+      {
+        "title": "Re-mapping Farm Plots",
+        "action": "Re-map farm plots with an estimated size over 4 hectares as polygons instead of single geopoints.",
+        "owner": "Field Team",
+        "steps": [
+          "Identify farm plots recorded with a single geopoint where the estimated size is greater than 4 hectares.",
+          "Send mapping agents to re-map these farm plots using polygon mapping to capture accurate boundaries that meet compliance requirements."
+        ]
+      },
+      {
+        "title": "Dataset Review",
+        "action": "Verify that all farm plots with a size greater than 4 hectares are recorded as polygons.",
+        "owner": "Back Office",
+        "steps": [
+          "Review the dataset to identify any farm plots with an estimated size over 4 hectares recorded with only a geopoint.",
+          "Flag these plots for re-mapping and ensure they are re-recorded as polygons for better transparency and traceability."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Higher Precision with External Mapping Devices",
+        "action": "Ensure the mapping devices used by field agents capture farm plot boundaries as polygons for plots with an estimated size greater than 4 hectares.",
+        "owner": "Field Team",
+        "steps": [
+          "Confirm that mapping agents are equipped with mapping devices that support high-precision boundary capture (GPS poles for dense canopy > GNSS > hand-held devices).",
+          "Before data collection, ensure that mapping devices are set up to capture farm plot boundaries as polygons."
+        ]
+      },
+      {
+        "title": "Training and Awareness",
+        "action": "Sensitize mapping agents about the importance of using polygons for larger farm plots and the consequences of incorrect data submission.",
+        "owner": "Back Office",
+        "steps": [
+          "Provide training sessions that explain that farm plots over 4 hectares must be mapped as polygons for regulatory compliance.",
+          "Emphasize how accurate data collection helps keep the process efficient, avoiding the need for adjustments later on.",
+          "Establish feedback loops between mapping agents and the back office to ensure continuous improvement in mapping accuracy while making mapping tasks more streamlined and manageable."
+        ]
+      },
+      {
+        "title": "Pre-Mapping Checklist",
+        "action": "Estimate farm plot size before starting the mapping process to ensure that larger farm plots are correctly mapped as polygons.",
+        "owner": "Field Team",
+        "steps": [
+          "Estimate the size of the farm plot by asking the landowner, checking the farm plot size in the land document, or using previous experience if possible. If the size might be more than 4 hectares, switch to polygon mapping.",
+          "Double-check that the mapping device is configured to record the farm plot as a polygon.",
+          "Review mapped boundaries before submitting data to ensure they meet the precision and size requirements."
+        ]
+      },
+      {
+        "title": "Data Collection Policies",
+        "action": "Implement policies for reviewing data collection activities to prevent incorrect geopoint mapping of farm plots over 4 hectares.",
+        "owner": "Back Office",
+        "steps": [
+          "Establish a system for reviewing farm plot size data before submission to flag any plot over 4 hectares recorded as a geopoint.",
+          "Notify mapping agents when a farm plot recorded as a geopoint exceeds 4 hectares, triggering a remapping request."
+        ]
+      }
+    ]
+  }
+}

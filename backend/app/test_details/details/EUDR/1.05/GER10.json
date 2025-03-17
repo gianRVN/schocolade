@@ -1,0 +1,41 @@
+{
+  "test_code": "GER10",
+  "test_name": "Geopoint is too close to deforestation area",
+  "test_group": "Data Quality",
+  "geospatial_input": "Geopoint only",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Farm location risk",
+  "reference_data": "ICE CoT EUDR Deforestation Map produced by Space Intelligence",
+  "threshold_specificity": "Universal",
+  "domain": "geospatial",
+  "short_description": "GER10 tests geopoints only and fails geopoints located too closely to deforested areas.",
+  "technical_details": "A geopoint's distance to the closest deforestation area is calculated using ICE CoT EUDR Deforestation Map produced by Space Intelligence. The critical threshold of 113 m is chosen based on the simplified assumption that the geopoint is recorded in the center of a circular farm plot with an area of 4 Ha. The radius of a 4 Ha farm plot is approximately 113m.",
+  "background": "Geopoints in close proximity to deforestation areas might represent farm plots that overlap with deforestation areas. Therefore, these geopoints do not provide sufficient information to show compliance. The closer a geopoint is located to a deforestation area, the higher the risk of non-compliance.",
+  "exceptions": "NA is returned for farm plots located outside of the origin country boundary.",
+  "test_thresholds": {
+    "geopoint": {
+      "low_score": {
+        "value": ">500m away from nearest deforestation area",
+        "description": "This distance provides a considerable amount of assurance that the farm plot itself is free from deforestation."
+      },
+      "medium_score": {
+        "value": "≤500m and ≥300m away from deforestation area",
+        "description": "Depending on the shape of the farm plot, and the location of the geopoint within the farm plot, this distance indicates a medium risk that the farm plot is overlapping with deforestation."
+      },
+      "high_score": {
+        "value": ">300m and ≥113m away from deforestation area",
+        "description": "This distance is quite small and it is likely that the farm plot overlaps with deforestation."
+      },
+      "critical_score": {
+        "value": "<113m away from deforestation area",
+        "description": "In this proximity, there is a high chance that the farm plot is overlapping with deforestation."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GER10.png",
+    "correction": [],
+    "prevention": []
+  }
+}

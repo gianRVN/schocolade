@@ -1,0 +1,93 @@
+{
+  "test_code": "DEF04",
+  "test_name": "Farm plot overlaps with deforestation area (commercial map)",
+  "test_group": "Compliance",
+  "geospatial_input": "Geopoint or polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Compliance risk",
+  "reference_data": "ICE CoT EUDR Deforestation Map produced by Space Intelligence.",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "This test uses commercial maps identifying deforestation areas. Farm plots overlapping significantly with these areas receive a critical risk outcome.",
+  "technical_details": "Deforested areas (areas which were classified as forest following EUDR definition and are currently classified as non-forest) are identified by the provider of this reference map. Only core 'deforestation' pixels are used for this test.\n\nThis test is an overlap test where both relative (i.e. percentage of) overlapping area is calculated, and absolute amount of overlapping area is calculated in m². Both are used for the thresholds.\n\nThe reference data for this test is produced by Space Intelligence for use in the ICE CoT platform (licensed by ICE Benchmark Administration Limited).",
+  "background": "If an operator is sourcing product from an area that had been forest in the past (at the cutoff date of Dec 2020 or later) and is currently classified as non-forest, this indicates deforestation according to EUDR definition.",
+  "exceptions": "NA is returned for farm plots located outside the country borders, or if reference layers are not available (see _Meridia Verify Farm Commercial Deforestation Maps Country release schedule_).",
+  "test_thresholds": {
+    "polygon": {
+      "low_score": {
+        "value": "<5% overlap or <250m² overlap",
+        "description": "Less than 5% overlap can be due to mapping errors or due to the resolution of the reference layers. Additionally, if the absolute overlap is small, a farm plot will pass this test."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "critical_score": {
+        "value": "≥5% overlap and ≥250m² or >1000m² overlap",
+        "description": "More than 5% overlap is substantial and very likely to impact compliance. Additionally, if the absolute overlap is large, a farm plot will fail this test, regardless of the relative overlap."
+      }
+    },
+    "geopoint": {
+      "low_score": {
+        "value": "No overlap",
+        "description": "A farm plot is compliant if there is no overlap with the deforestation area."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "critical_score": {
+        "value": "Located within defo area",
+        "description": "If the geopoint is within a deforestation area, it fails the test."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/DEF04.png",
+    "correction": [
+      {
+        "title": "Field Verification",
+        "action": "Verify overlap between the farm plot and deforested areas.",
+        "owner": "Field Team",
+        "steps": [
+          "Visit the site to check if the farm overlaps with deforested land.",
+          "If overlap is confirmed, exclude the volume from the supply chain for the EU market and segregate noncompliant volumes.",
+          "Document and update the farm’s status in the cooperative’s database."
+        ]
+      },
+      {
+        "title": "Field Verification for Noncompliant Farmers",
+        "action": "Investigate all farm plots of the farmer flagged for deforestation.",
+        "owner": "Field Team",
+        "steps": [
+          "Perform an on-site inspection to verify if the farm plot has a deforested area.",
+          "Confirm if the farmer sells products from other farm plots.",
+          "If confirmed, exclude the volume associated with farmer ID from the supply chain with the EU as destination. Segregate this EUDR noncompliant volume from compliant volume."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Educate Aggregators and Farmers on Deforestation Practices",
+        "action": "Raise awareness about deforestation and its regulatory implications.",
+        "owner": "Back Office",
+        "steps": [
+          "Train farmers and aggregators on EUDR’s deforestation definitions and non-compliance.",
+          "Ensure all stakeholders understand what constitutes deforestation under the EUDR.",
+          "Regularly conduct educational programs on sustainable farming and compliance.",
+          "Use tools (e.g., deforestation maps or open-source software) to identify if the farm area is near deforested zones.",
+          "Automatically alert farmers and cooperatives of deforestation risks to ensure corrective actions are taken immediately."
+        ]
+      }
+    ]
+  }
+}

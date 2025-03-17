@@ -1,0 +1,83 @@
+{
+  "test_code": "GEC08",
+  "test_name": "Farm is duplicated with different farmer IDs",
+  "test_group": "Data Quality",
+  "geospatial_input": "Geopoint or Polygon",
+  "attribute_input": [
+    "Farmer ID"
+  ],
+  "test_version": "1.00",
+  "risk_classification": "Farm location risk",
+  "threshold_specificity": "universal",
+  "domain": "Geospatial",
+  "short_description": "Similarly to GEC07, GEC08 tests whether the dataset contains a duplicate of a farm record. The difference to GEC07 is that this test identifies duplicates with different farmer IDs.",
+  "technical_details": "Farm plots are first checked for geometric duplication followed by a check to see if farmer IDs are different. Duplicate farms with a different farmer generally consist of two farm records but may be more. In either case, once discovered, all farm plots are given a risk score of critical.",
+  "background": "A duplication with different farmer IDs can occur due to poor data management, during merging of multiple datasets, or due to land disputes.",
+  "exceptions": "NA is returned for farm plots without a geometry, and for farm plots with a missing farmer ID. This test is skipped for datasets without a farmer ID present.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "No duplication",
+        "description": "No duplication is acceptable for good data quality."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "critical_score": {
+        "value": "≥1 duplication & different farmer ID",
+        "description": "Duplication that renders the farm plot quality unreliable and unusable."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GEC08.png",
+    "correction": [
+      {
+        "title": "Database Validation and Farmer ID Resolution",
+        "action": "Implement validation rules to detect and resolve duplicate farm plots with different farmer IDs.",
+        "owner": "Back Office",
+        "steps": [
+          "Set up a validation process in the database to flag farm plots duplicated with different farmer IDs.",
+          "Inform the cooperative and query both farmer records. If one farmer is inactive, deactivate that farm plot.",
+          "If both farmers are active, contact them to verify which farm plot ID is correct, or if it’s a family-related duplication. Set the incorrect farm plot record to inactive."
+        ]
+      },
+      {
+        "title": "Field Investigation for Unresolved Cases",
+        "action": "Conduct field verification where phone calls and data checks do not clarify the situation.",
+        "owner": "Field Team",
+        "steps": [
+          "If a phone call does not resolve the issue, perform a field visit to verify the correct farm plot boundary.",
+          "Include neighbouring farmers in the process to provide additional clarity on the actual farm plot ownership.",
+          "Remap the farm, if necessary, and update the records accordingly."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Periodic Review of Farm Plots",
+        "action": "Implement a regular review process to check farm plots for duplications or boundary errors.",
+        "owner": "Back Office",
+        "steps": [
+          "Schedule a regular review to ensure data remains accurate, especially in cases of ownership or land-use changes.",
+          "Verify if there has been any transfer, partition, or sharing of the plot, or if the plot is subject to a pending inheritance.",
+          "Remap farms as needed, verifying the boundaries with both farmers and the cooperative."
+        ]
+      },
+      {
+        "title": "Enhancing Cooperative Registers",
+        "action": "Cooperatives should maintain detailed records to help clarify farmer ownership and prevent duplications.",
+        "owner": "Back Office",
+        "steps": [
+          "When multiple distant farms are linked to the same farmer, cooperatives should include extra information, such as contact and location details, to verify the records.",
+          "Records exceeding a certain distance threshold should undergo additional verification to ensure data integrity."
+        ]
+      }
+    ]
+  }
+}

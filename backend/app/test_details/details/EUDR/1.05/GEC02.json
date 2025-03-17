@@ -1,0 +1,112 @@
+{
+  "test_code": "GEC02",
+  "test_name": "Farm plot overlaps with same farmer ID",
+  "test_group": "Data Quality",
+  "geospatial_input": "Geopoint or Polygon",
+  "attribute_input": [
+    "Farmer ID"
+  ],
+  "test_version": "1.00",
+  "risk_classification": "Farm location risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "GEC02 tests whether the dataset contains overlapping farm plot records with the same farmer ID.",
+  "technical_details": "Farm plots are first checked for geometric overlap (GEC01) followed by a check to see if farmer IDs are the same. Overlapping farm plots with the same farmer generally consist of two farm plots but may be more. In either case, if a farm plot is marked as overlapping with the same farmer, all farm plots are assigned a risk score based on the thresholds configured for the test.",
+  "background": "This test is considered to be an extension of GEC01. It provides additional information that can be used for resolution, remediation, and more. \n\nOverlaps of farm plots with the same farmer ID generally reflect poor mapping techniques.",
+  "exceptions": "This test will be skipped if the dataset does not contain farmer IDs. NA is returned for farm records with a missing farmer ID. NA is returned if a farm plot geometry is null.",
+  "test_thresholds": {
+    "polygon": {
+      "low_score": {
+        "value": "Farmer ID is identical AND Polygon: < 5% overlap and does not contain any geopoint",
+        "description": "Small overlaps are within GPS device accuracy error margin and are therefore negligible."
+      },
+      "medium_score": {
+        "value": "Farmer ID is identical AND Polygon: 5% - 15% overlap",
+        "description": "Material overlap but not necessarily problematic."
+      },
+      "high_score": {
+        "value": "Farmer ID is identical AND Polygon: 15% - 30% overlap, or contains ≥1 geopoint(s), or 0-15% overlap and contains ≥1 geopoint(s)",
+        "description": "Material overlap that raises questions over veracity and reliability."
+      },
+      "critical_score": {
+        "value": "Farmer ID is identical AND Polygon: ≥ 30%, or ≥15% overlap and contains ≥1 geopoint(s)",
+        "description": "Material overlap that renders the farm plot quality unreliable and unusable."
+      }
+    },
+    "geopoint": {
+      "low_score": {
+        "value": "Not located in any polygon",
+        "description": "Small overlaps are within GPS device accuracy error margin and are therefore negligible."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": null
+      },
+      "critical_score": {
+        "value": "Located within ≥1 polygon",
+        "description": "Material overlap that renders the farm plot quality unreliable and unusable."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GEC02.png",
+    "correction": [
+      {
+        "title": "Farm Verification and Overlap Resolution",
+        "action": "Verify overlapping farm plots and resolve the issue",
+        "owner": "Field Team",
+        "steps": [
+          "Visit farm and review causes with farmer",
+          "If the overlap is minor, remove the redundant polygon; if significant, remap the plot for accurate boundaries",
+          "Replace the old polygon with the corrected one to prevent future overlap risks by checking the mapping date"
+        ]
+      },
+      {
+        "title": "Geospatial Data Review",
+        "action": "Detect and resolve farm plot overlaps with the same farmer ID",
+        "owner": "Back Office",
+        "steps": [
+          "Assess the severity of the overlap",
+          "Notify mapping agents for field verification or remapping"
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Clear Mapping Guidelines",
+        "action": "Ensure agents follow clear instructions when mapping multiple farm plots for the same farmer",
+        "owner": "Field Team",
+        "steps": [
+          "Provide clear guidelines to agents on how to handle multiple farm plots for the same farmer",
+          "Ensure mapping agents avoid creating overlapping polygons by reviewing previous plots before starting a new mapping cycle",
+          "Agents should consult with the farmer about subplots or fragmented farms to prevent redundant mappings"
+        ]
+      },
+      {
+        "title": "Synchronise mapping data across mapping agents",
+        "action": "Less mapping efforts by avoiding duplicate farm visits",
+        "owner": "Field Team",
+        "steps": [
+          "If different mapping agents are deployed to map farms in an area, ensure there's a tool to synchronize mapping results from all agents to avoid different agents visiting the same farm",
+          "Ask farmer or witness if farm plot has been mapped before",
+          "Create a system with the mapping agent handling  specific farmers to verify if a farmer has been mapped or not"
+        ]
+      },
+      {
+        "title": "Mapping Software with Overlap Alerts",
+        "action": "Implement software that warns agents about potential overlaps during the mapping process",
+        "owner": "Back Office",
+        "steps": [
+          "Apply a mapping software that detects and flags overlapping farm plots in real time",
+          "Include a feature that warns agents when an overlap is detected with the same farmer ID to prevent accidental duplication",
+          "Regularly update training materials to include overlap detection and resolution methods"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "test_code": "DEF02",
+  "test_name": "One farm plot with deforestation has contaminated all farm plots of this farmer ID",
+  "test_group": "Compliance",
+  "geospatial_input": "Geopoint or polygon",
+  "attribute_input": null,
+  "test_version": "1.01",
+  "risk_classification": "Compliance risk",
+  "threshold_specificity": "universal",
+  "domain": "geospatial",
+  "short_description": "This compliance test checks whether any of the farm plots identified in DEF01 cause all farm plots of a single farmer to be labelled as noncompliant.",
+  "technical_details": "For every farmer ID that has at least one farm plot that received a critical risk from DEF01 (not DEF04), all of their associated farm plots receive a critical risk from this test.",
+  "background": "With the new EUDR regulation, commodities from land deforested after 31st Dec 2020 are not allowed. Since products are traced back to a farmer (not a farm plot), it cannot be distinguished whether a farmer sells product from their compliant or their noncompliant farm plot. Therefore, if a farmer has one noncompliant farm plot, all their other farm plots will be labelled as noncompliant as well.",
+  "exceptions": "",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "No farm plot belonging to the same farmer ID scores 3 on DEF01",
+        "description": "Only when all farm plots are compliant can a deforestation-free produce be assured."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "critical_score": {
+        "value": "One or more farm plots belonging to the same farmer ID score(s) critical on DEF01",
+        "description": "If a farmer has one (or more) farm plot with deforestation, no produce can be assured to be deforestation-free."
+      }
+    }
+  },
+  "resolution": {
+    "correction": [
+      {
+        "title": "Field Verification",
+        "action": "Investigate all farm plots of the farmer flagged for deforestation.",
+        "owner": "Field Team",
+        "steps": [
+          "Visit the site to check if the farm overlaps with deforested land.",
+          "Confirm if the farmer sells products from other farm plots.",
+          "If confirmed, exclude the volume associated with farmer ID from the supply chain with the EU as destination. Segregate this EUDR noncompliant volume from compliant volume."
+        ]
+      },
+      {
+        "title": "Back Office Data Management",
+        "action": "Ensure data integrity across all farmer records.",
+        "owner": "Back Office",
+        "steps": [
+          "Flag all associated farm plots as noncompliant.",
+          "Update the farmer ID’s status in the database to restrict EU market access for associated physical volume."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Educate Farmers on Compliance",
+        "action": "Train farmers on deforestation risks and regulatory requirements.",
+        "owner": "Back Office",
+        "steps": [
+          "Conduct regular training sessions with farmers about deforestation-free requirements under EUDR.",
+          "Provide clear guidelines on maintaining farm compliance to avoid contamination of non-deforested farm plots."
+        ]
+      },
+      {
+        "title": "Compliance Monitoring Tools",
+        "action": "Implement real-time monitoring tools for deforestation.",
+        "owner": "Back Office",
+        "steps": [
+          "Utilise satellite imagery and deforestation alerts to prevent deforested farms from entering the supply chain.",
+          "Automatically alert farmers and cooperatives of deforestation risks to ensure corrective actions are taken immediately."
+        ]
+      }
+    ]
+  }
+}

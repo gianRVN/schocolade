@@ -1,0 +1,62 @@
+{
+  "test_code": "ATT03",
+  "test_name": "Farmer ID missing",
+  "test_group": "Data Quality",
+  "geospatial_input": null,
+  "attribute_input": [
+    "Farmer ID"
+  ],
+  "test_version": "1.00",
+  "risk_classification": "Farmer authentication risk",
+  "threshold_specificity": "universal",
+  "domain": "attribute",
+  "short_description": "Tests whether farmer ID is present or absent.",
+  "technical_details": "This test simply checks for the presence or absence of a farmer ID.",
+  "background": "When farmers register with aggregators, such as coops, they are issued a farmer ID for identification purposes. When such an ID is absent, it is either a sign of poor data quality, poor data management, or that the farmer might not actually be registered with a coop. Additionally, a farmer ID (or name) is crucial to provide evidence for the physical flow of products. As products are bought from farmers, they are the crucial link between the geospatial data (as demanded by the EUDR), and documents evidencing physical flow (such as purchasing receipts, aggregator databases, etc.).",
+  "exceptions": "This test is skipped when a dataset does not contain an attribute for farmer ID.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "Farmer ID present",
+        "description": "No issue"
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "critical_score": {
+        "value": "Farmer ID value missing",
+        "description": "Any missing farmer ID or a flagged pattern immediately falls into the critical risk category since it is necessary for reliable tracing."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/ATT03.png",
+    "correction": [
+      {
+        "title": "Create Farmer ID for Missing Records",
+        "action": "Identify and assign missing Farmer IDs to farm records.",
+        "owner": "Back Office",
+        "steps": [
+          "Review the farmer database for missing Farmer IDs across cooperatives or warehouses.",
+          "Assign unique Farmer IDs to each missing record and update the database."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Assign Farmer IDs Immediately",
+        "action": "Implement policies to ensure Farmer IDs are assigned during registration.",
+        "owner": "Back Office",
+        "steps": [
+          "Set policies for immediate assignment of Farmer IDs during the registration of new farmers. Where the cooperatives have a policy for assigning ID numbers to members, it must be followed.",
+          "Enforce the requirement that all cooperatives and suppliers follow this policy."
+        ]
+      }
+    ]
+  }
+}

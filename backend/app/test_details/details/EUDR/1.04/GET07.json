@@ -1,0 +1,82 @@
+{
+  "test_code": "GET07",
+  "test_name": "Farm plot polygon contains holes",
+  "test_group": "Data Quality",
+  "geospatial_input": "Polygon",
+  "attribute_input": null,
+  "test_version": "1.00",
+  "risk_classification": "Farm size risk",
+  "reference_data": "n/a",
+  "threshold_specificity": "Universal",
+  "domain": "Geospatial",
+  "short_description": "This test checks whether a polygon contains holes (so called donut-shape).",
+  "technical_details": "This test counts the number of inner rings of a polygon. A polygon with one or more inner rings is a complex geometry type and can be difficult to process.",
+  "background": "Although a donut shaped polygon might accurately reflect a farm plot’s shape, this geometry is not accepted by all systems. For example, the EUDR Information System[^10] is explicitly not accepting these shapes. \n\n[^10]: Source: [https://circabc.europa.eu/ui/group/34861680-e799-4d7c-bbad-da83c45da458/library/adebc1da-4e60-4479-83dd-ee344607c6f9/details?download=false](https://circabc.europa.eu/ui/group/34861680-e799-4d7c-bbad-da83c45da458/library/adebc1da-4e60-4479-83dd-ee344607c6f9/details?download=false) (retrieved on 15-10-2024).",
+  "exceptions": "NA is returned for farm plots represented by geopoints. This test is skipped for datasets containing only geopoints.",
+  "test_thresholds": {
+    "universal": {
+      "low_score": {
+        "value": "0 inner rings/ holes",
+        "description": "Without any inner rings/ holes, a polygon is a simple shape."
+      },
+      "medium_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "high_score": {
+        "value": "[not used]",
+        "description": ""
+      },
+      "critical_score": {
+        "value": "≥1 inner ring/ hole",
+        "description": "A polygon with one or more inner rings/ holes is a complex geometry type."
+      }
+    }
+  },
+  "resolution": {
+    "image_path": "/assets/test_resolutions/EUDR/1.04/GET07.png",
+    "correction": [
+      {
+        "title": "Dataset Review and Geometry Editing",
+        "action": "Review farm plot datasets for polygons containing holes and correct them using specialized geometry editing tools.",
+        "owner": "Back Office",
+        "steps": [
+          "Use GIS tools to remove or fill the holes, ensuring the polygon complies with system requirements.",
+          "Validate the corrected data and resubmit it to the EUDR Information System or other relevant platforms, ensuring the polygon is free of holes."
+        ]
+      },
+      {
+        "title": "Remapping the Plot",
+        "action": "Mapping agents should remap the farm plot if the holes cannot be corrected via software.",
+        "owner": "Field Team",
+        "steps": [
+          "Mapping agents are notified to revisit the farm plot and remap the boundaries.",
+          "Ensure that no holes are introduced during the remapping process by collecting precise GPS points.",
+          "Submit the newly mapped boundaries for review by the back office."
+        ]
+      }
+    ],
+    "prevention": [
+      {
+        "title": "Data Validation and Detection Tools",
+        "action": "Use mapping software and data validation policies to detect and prevent holes in polygons.",
+        "owner": "Back Office",
+        "steps": [
+          "Ensure mapping software has built-in detection tools that alert the back office when a polygon contains holes.",
+          "Notify mapping agents of flagged polygons, requesting immediate corrections or remapping.",
+          "Validate the final datasets to ensure they comply with system requirements and are free of holes."
+        ]
+      },
+      {
+        "title": "Simplified Mapping and Training",
+        "action": "Train mapping agents to avoid creating complex polygon geometries such as inner rings.",
+        "owner": "Field Team",
+        "steps": [
+          "Ensure mapping agents are trained to capture simple polygons, avoiding the creation of holes.",
+          "Provide clear guidelines and real-time tools in the field to assist agents in mapping polygons accurately without introducing unnecessary complexity.",
+          "If holes are detected, mapping agents should be prepared to remap the farm plot to prevent errors."
+        ]
+      }
+    ]
+  }
+}
