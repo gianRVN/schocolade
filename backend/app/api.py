@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.settings import settings
 from app.test_details.api import router as test_details_router
+from app.test_stats.api import router as test_stats_router
 from app.test_details.details_loader import default_loader
 
 
@@ -23,6 +24,7 @@ async def lifespan(application: FastAPI):
 
 
 router = FastAPI(title="Verify Portal API", lifespan=lifespan)
+router.include_router(test_stats_router)
 router.include_router(test_details_router)
 
 origins = [

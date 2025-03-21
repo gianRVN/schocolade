@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Body, HTTPException
 
 from app.test_details.models import GetTestDetailParam, ListTestDetailsParam
 

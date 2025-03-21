@@ -9,7 +9,7 @@
 ## Getting started
 The backend can be started using docker compose 
 ```
-$ docker-compose up backend
+$ docker compose up backend
 ```
 The backend service will become available on http://localhost:9100
 
@@ -19,3 +19,5 @@ $ yarn install
 $ yarn dev
 ```
 The application will become available on http://localhost:9000
+
+
