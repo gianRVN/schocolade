@@ -1,0 +1,12 @@
+---
+
+
+services:
+  backend:
+    build:
+      context: ./backend
+    volumes:
+      - ./backend:/src
+    ports:
+      - "9100:9100"
+
