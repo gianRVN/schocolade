@@ -54,16 +54,20 @@ test_profiles = [
 
 
 def generate_random_score(testcode) -> TestStatistic:
+    critical_score = random.randint(0, 100)
+    high_score = random.randint(0, 100)
+    medium_score = random.randint(0, 100)
+    low_score = random.randint(0, 100)
     return {
         "date": (datetime.date(2025, 1, 1) + datetime.timedelta(days=random.randint(0, 364))).strftime("%Y-%m-%d"),
         "test_code": testcode,
         "profile_version": random.choice(test_profiles),
-        "total_number_of_plots": random.randint(100, 450),
-        "plots_with_critical_score": random.randint(0, 100),
-        "plots_with_high_score": random.randint(0, 100),
-        "plots_with_medium_score": random.randint(0, 100),
-        "plots_with_low_score": random.randint(0, 100),
-        "verified": random.choice([True, False]),
+        "total_number_of_plots": critical_score + high_score + medium_score + low_score,
+        "plots_with_critical_score": critical_score,
+        "plots_with_high_score": high_score,
+        "plots_with_medium_score": medium_score,
+        "plots_with_low_score": low_score,
+        "validated": random.choice([True, False]),
     }
 
 
