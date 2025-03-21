@@ -16,15 +16,6 @@ const routes: RouteRecordRaw[] = [
       layout: AppLayout,
     },
   },
-  {
-    name: 'testDetails',
-    path: '/testDetails',
-    component: () => import('src/modules/testDetails/TestDetails.vue'),
-    meta: {
-      title: 'Test Details',
-      layout: AppLayout,
-    },
-  },
 ];
 
 export default routes;
