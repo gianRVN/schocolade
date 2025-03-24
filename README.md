@@ -18,6 +18,6 @@ The frontend application can be started as followed:
 $ yarn install 
 $ yarn dev
 ```
-The application will become available on http://localhost:9000
 
+The backend application will become available on [http://localhost:9100](http://localhost:9100), providing swagger documentation on [http://localhost:9100/docs](http://localhost:9100/docs)
 
