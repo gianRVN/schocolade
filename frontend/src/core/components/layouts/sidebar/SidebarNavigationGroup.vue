@@ -5,7 +5,7 @@
       <div class="space-y-2">
         <div
           v-if="itemGroup?.name"
-          :class="sidebar.open ? 'mt-10 mb-4' : 'mt-[72px]'"
+          class="mt-10 mb-4"
         >
           <div
             v-if="itemGroup.name && sidebar.open"

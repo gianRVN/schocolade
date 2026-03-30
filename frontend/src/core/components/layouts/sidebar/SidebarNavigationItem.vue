@@ -18,7 +18,7 @@
         <div v-if="!open" class="flex justify-center font-bold">
           <span>
             <span
-              class="inline-flex items-center justify-center w-full text-base text-slate-600"
+              class="inline-flex items-center justify-center w-full text-slate-600"
               >{{ item.name.slice(0, 2).toUpperCase() }}</span
             >
           </span>

@@ -32,14 +32,13 @@
       </div>
       <div
         id="sidebar-navigation"
-        class="flex flex-col flex-1 w-full overflow-hidden"
-        :class="sidebar.open ? 'mt-10' : 'mt-[72px]'"
+        class="flex flex-col flex-1 w-full overflow-hidden mt-10"
       >
         <div
           class="flex-1 overflow-y-auto overflow-x-hidden"
           :class="sidebar.open ? 'px-4' : 'px-5'"
         >
-          <div>
+          <div class="space-y-2">
             <SidebarNavigationGroup
               :navigationItemsGroup="
                 navigationItemsGroup.filter((group) => group.position === 'normal')
