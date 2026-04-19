@@ -3,6 +3,7 @@
 
 ## Prerequirements
 - Able to run docker containers with docker-compose
+- Please take a look on my System Design file
 
 ## Getting started
 The backend can be started using docker compose 
