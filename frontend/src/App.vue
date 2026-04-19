@@ -15,13 +15,13 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, onMounted } from 'vue';
+import { onMounted } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useRoute } from 'vue-router';
 import { until } from '@vueuse/core';
 import { useAppStore } from 'src/core/stores/app';
 
-const route = reactive(useRoute());
+const route = useRoute();
 
 const appStore = useAppStore();
 const { loading, initialized } = storeToRefs(appStore);
