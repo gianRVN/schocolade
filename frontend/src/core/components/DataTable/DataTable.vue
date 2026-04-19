@@ -12,12 +12,12 @@
     </thead>
     <tbody>
       <template v-for="(row, rowIndex) in rows" :key="rowIndex">
-        <tr v-if="row._label" class="border-b border-slate-200 bg-white">
+        <tr v-if="row.label" class="border-b border-slate-200 bg-white">
           <td
             :colspan="columns.length + ($slots.actions ? 1 : 0)"
             class="px-5 py-3 font-bold text-sm text-slate-700 uppercase tracking-wide"
-            :class="row._labelClass"
-          >{{ row._label }}</td>
+            :class="row.labelClass"
+          >{{ row.label }}</td>
         </tr>
         <template v-else>
           <tr v-if="rowIndex > 0 && groupSeparator" class="h-0">
