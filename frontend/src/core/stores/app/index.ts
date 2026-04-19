@@ -47,6 +47,10 @@ export const useAppStore = defineStore('app', {
               name: 'index',
               route: { name: 'index' },
             },
+            {
+              name: 'statistics',
+              route: { name: 'statistics' },
+            },
           ],
           position: 'normal',
         },
