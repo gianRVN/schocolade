@@ -1,60 +1,50 @@
 import { defineStore } from 'pinia';
+import { postTestDetailOptionsService } from 'src/core/services/testDetails';
 import { NavigationItemGroup } from 'src/core/types/app';
+import type { TestDetailOptions } from 'src/core/types/testDetails';
 
 type AppStore = {
   initialized: boolean;
   loading: boolean;
   navigationItemsGroup: NavigationItemGroup[];
+  detailOptions: TestDetailOptions | null;
 };
 
-/**
- * Represents the application store.
- */
 export const useAppStore = defineStore('app', {
   state: () =>
     ({
       initialized: false,
       loading: false,
       navigationItemsGroup: [],
+      detailOptions: null,
     } as AppStore),
 
-  getters: {
-    /**
-     * Getters for the application store.
-     */
-  },
-
   actions: {
-    /**
-     * Initializes the application store.
-     */
     async initialize(): Promise<boolean> {
       this.loading = true;
-      await this.initializeNavigationItems();
+      await Promise.all([
+        this.initializeNavigationItems(),
+        this.loadDetailOptions(),
+      ]);
       this.loading = false;
       this.initialized = true;
       return true;
     },
 
-    /**
-     * Initializes the navigation items.
-     */
     async initializeNavigationItems() {
       this.navigationItemsGroup = [
         {
           items: [
-            {
-              name: 'index',
-              route: { name: 'index' },
-            },
-            {
-              name: 'statistics',
-              route: { name: 'statistics' },
-            },
+            { name: 'index', route: { name: 'index' } },
+            { name: 'statistics', route: { name: 'statistics' } },
           ],
           position: 'normal',
         },
       ];
+    },
+
+    async loadDetailOptions() {
+      this.detailOptions = await postTestDetailOptionsService();
     },
   },
 });
