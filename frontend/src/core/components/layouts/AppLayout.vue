@@ -4,20 +4,22 @@
   >
     <div class="flex flex-col h-full w-full">
       <div
-        class="inline-flex w-full h-screen relative"
+        class="inline-flex w-full h-screen relative flex"
       >
         <!-- SIDEBAR -->
-        <SidebarComponent />
+         <div class="flex-1">
+           <SidebarComponent />
+         </div>
         <!-- MAIN CONTENT -->
         <main
-          class="flex-grow bg-white min-w-[0] overflow-x-hidden relative min-h-full"
+          class="flex-grow bg-slate-100 min-w-[0] w-full overflow-x-hidden relative min-h-full [scrollbar-gutter:stable]"
         >
           <RouterView v-slot="{ Component }">
             <transition name="fade" mode="out-in" :duration="150">
               <component
                 :is="Component"
                 :key="route.path"
-                class="px-6 py-4 bg-slate-100 min-h-full"
+                class="px-6 py-4 min-h-full"
               />
             </transition>
           </RouterView>
